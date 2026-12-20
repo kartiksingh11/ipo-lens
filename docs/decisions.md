@@ -255,3 +255,61 @@ Ground truth was taken directly from the PDF text (SQL lookups on the `pages` ta
 
 **Interview version (results):**
 > "On a 10-question hand-labelled set, retrieval found the right page 9/9 times and the answer was correct 9/10, with zero hallucinated citations. The interesting part was the eval itself: 3 of my first-draft labels were wrong. The system had correctly used the Definitions pages, and it found a Restated revenue figure where I'd only listed the Proforma one. I checked each failure against the source before calling it a bug. The one remaining miss was answer variation between runs: correct 4 out of 4 on retries. So with a small set I report results as ±1 and would average multiple runs."
+
+
+---
+
+# Phase 2: Upgrades
+
+## Upgrade 1: Bigger eval (30 questions, 3 DRHPs, scored by type)
+
+**Concept:** 10 questions on one document is a smoke test. One question changes the score by 10 points, and a pipeline tuned on one DRHP can quietly overfit to that document's layout. A bigger set over several documents, with each question **tagged by type**, shows *which kind* of question fails. An overall score can't show that.
+
+**What we built:**
+- **2 new DRHPs** from SEBI in `drhps/`: Sunil Gold (521 pages, jewellery) and Maharashtra Oil (567 pages, edible oil). Together with NLC (power) that makes 3 industries with 3 different layouts and 9,341 chunks.
+- **`eval/questions.csv`:** 30 questions, 10 per DRHP. New `doc` and `type` columns: **12 text** (objects, promoters, risks, raw materials, lead managers), **15 number** (revenue, PAT, borrowings, issue size, use of proceeds, percentages), **3 not_found**.
+- **`eval.py`:** a per-type table sorted worst-first; `--doc` and `--type` filters; one row per question per run in `eval/results.csv`, and one summary row per run in `eval/history.csv` with `acc_<type>` columns. The old `eval/runs/` files were moved into `results.csv`.
+- **Ground truth taken from the PDF text** (regex over the `pages` table), not from the RAG system. Expected pages for number questions = every page that contains the figure. Pages for text questions were checked by hand.
+
+| Decision | Why | Alternative |
+|---|---|---|
+| 3 DRHPs from different industries | Catches fixes that only work for one document's layout | More questions on NLC alone (cheaper, but blind to overfitting) |
+| Tag by type, not just an overall score | An overall 83% hides that numbers pass 100% and text questions 58% | One accuracy number |
+| Results in a long CSV (one row per question per run) | Lets you compare any question across runs with a spreadsheet | One file per run (what v1 did, harder to compare) |
+| Rejected the Vinir DRHP | Its text layer is damaged: "Hering", "wil", "1 , 040 . 0 0". Text extraction alone can't read it; it would need OCR | Keep it (the eval would measure PDF damage, not RAG quality) |
+
+### Results
+
+| Run | Questions | Retrieval hit@5 | Answers correct | Text | Number | Not found | Invalid citations | Avg latency |
+|---|---|---|---|---|---|---|---|---|
+| v1 `baseline-v2` (reference) | 10 (1 DRHP) | 9/9 | 9/10 (90%) | - | - | - | 0 | 12.3 s |
+| `upgrade1-baseline` (raw) | 30 (3 DRHPs) | 24/27 (89%) | 25/30 (83%) | **7/12 (58%)** | 15/15 | 3/3 | 0 | 18.4 s |
+| **after 3 grader/label fixes (offline re-score)** | 30 | **25/27 (93%)** | **27/30 (90%)** | **9/12 (75%)** | **15/15** | **3/3** | 0 | - |
+
+**Text questions fail most, number questions never fail.** Number questions are easy for this design: a figure like "13,419.49" is a rare, exact token, so BM25 finds it, and the prompt says to "copy numbers exactly". Text questions use *different words from the document*, and that's where both retrieval and the model break.
+
+**Every failure was checked against the PDF before counting it as a bug.** 2 were the grader's fault and 1 a label gap, so those were fixed in the eval, not the system:
+- **sg-01 (grader):** the answer said "working‑capital" (non-breaking hyphen), but the term is "working capital". `norm()` now turns a hyphen between letters into a space.
+- **mo-04 (grader):** the answer correctly said "rain, drought"; the term was "rainfall". It's now `rain`, which still matches "rainfall".
+- **sg-02 (label):** the system answered correctly from **p.8 (Definitions)**, which I hadn't listed. It's the same mistake as v1's Q5/Q6. Now `1;8`.
+
+**The 3 real failures, all text questions:**
+| Id | Where it failed | What happened | Root cause |
+|---|---|---|---|
+| **sg-03** "Who manufactures the jewellery?" | Retrieval | It said the company makes it in-house. The risk factor about outsourcing to **Karigars** (p.34–35) was never retrieved. | **Vocabulary mismatch:** the question says "manufactures", the document says "Karigars" / "job work". Neither dense nor keyword search links them. |
+| **mo-01** "What are the objects of the offer?" | **Generation** | The full objects table (p.143) was the **#1 passage**, yet the model said "Not found". Reproduced on a re-run. Asked "How will the net proceeds be utilised?", it answered from the same pages. | The heading "Objects of the Offer" is on p.142, and the table on p.143 is titled "Utilisation of Net Proceeds". The strict "only from context" prompt makes the model refuse when the question's words aren't in the passage. |
+| **mo-02** "Who are the promoters?" | Retrieval + generation | Listed the 4 **Promoter Group Selling Shareholders** from the Definitions page (p.7) as the promoters. p.1, which lists the 8 promoters, wasn't retrieved. | Similar legal terms ("Promoter" vs "Promoter Group") point to the wrong definition. With 8 names, the list is also spread over several chunks. |
+
+**Run-to-run variation:** a second full run (`upgrade1-baseline-v2`) stopped after 15 questions because Groq's daily limit (200k tokens/day) was used up; each question uses about 3.4k tokens. Those 15 questions matched the offline re-score exactly, including sg-03 failing in the same way, so the numbers above look stable. Nothing from the partial run was saved. **Lesson:** a 30-question run takes about half the free daily budget, so allow about 2 full runs per day.
+
+**Other bugs found while building the eval:**
+- **`norm()` bug:** `(₹|rs\.?)` replaced "rs" *inside words* ("Karigars for" became "kariga₹for"), and 3 NLC pages wrongly counted as containing "₹10". Fixed with `\brs\b`. v1's scores didn't change, but its expected pages were recomputed.
+- **Ingest killed by the shell:** piping `python ingest.py | Select-Object -First 2` ended the process after 2 lines of output. Sunil Gold was re-ingested. Never truncate the output of a long-running script with a pipe.
+- **The DRHP itself is inconsistent:** Sunil Gold's PAT appears as both ₹934.22 and ₹934.06 million. Both are accepted.
+
+**What didn't improve:** the system didn't change in this upgrade; only the measurement did. Text accuracy went from "looks fine" (v1, 9/10) to a measured **75%**. That's the point: the next upgrades target the text gaps.
+
+**Next upgrade candidates (from this data):** (1) **query rewriting**: have the LLM expand the question into the document's words ("objects" → "utilisation of net proceeds", "manufactures" → "Karigars / job work") before searching; (2) a prompt rule: "a section heading may differ from the question's wording". Both target text questions, which is where the failures are.
+
+**Interview version:**
+> "My first eval was 10 questions on one document, which is a smoke test. I grew it to 30 questions over 3 DRHPs from different industries, tagged each one as text, number or not-found, and scored accuracy per type. Overall it was 90%, but the breakdown showed numbers at 100% and text questions at 75%. Numbers are exact tokens that BM25 finds easily. Text questions fail on vocabulary: the user says 'objects of the offer' and the table is titled 'Utilisation of Net Proceeds'. One case was a generation failure: the right table was the top passage and the model still said 'not found' because the words didn't match. Before counting any failure I checked it against the PDF, and 3 of the 5 were grader or label bugs, not system bugs. That tells me the next upgrade should be query rewriting, not a bigger model."

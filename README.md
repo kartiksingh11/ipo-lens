@@ -5,13 +5,16 @@ Ask questions about an Indian IPO offer document (DRHP) and get answers **with p
 > **Q:** What are the objects of the offer?
 > **A:** 1. Repayment/pre-payment of certain outstanding borrowings (page 110) 2. General corporate purposes (page 110)
 
-## Results (10 hand-labelled questions on a 521-page DRHP)
+## Results (30 hand-labelled questions on 3 DRHPs, ~1,600 pages)
 
-| Retrieval: right page in top 5 | Answers correct | Hallucinated citations | Avg latency |
-|---|---|---|---|
-| **9/9 (100%)** | **9/10 (90%)** | **0** | ~2 s (12 s including free-tier rate-limit waits) |
+| Question type | Answers correct | Right page in top 5 |
+|---|---|---|
+| Number (revenue, PAT, borrowings, issue size…) | **15/15 (100%)** | 15/15 |
+| Text (objects, promoters, risks, raw materials…) | **9/12 (75%)** | 10/12 |
+| Not in the document (must refuse) | **3/3 (100%)** | – |
+| **Total** | **27/30 (90%)** | **25/27 (93%)** |
 
-Questions include amounts, names, lists, financials, and one whose answer is not in a DRHP (grey market premium), which the system correctly refuses to answer. Details: [docs/decisions.md](docs/decisions.md#step-6-evaluation-evalpy-evalquestionscsv).
+0 hallucinated citations. The DRHPs are NLC (power), Sunil Gold (jewellery) and Maharashtra Oil (edible oil). Every question was labelled from the PDF text, not from the system's own answers. Text questions fail most, because the user's words differ from the document's ("objects of the offer" vs a table titled "Utilisation of Net Proceeds"). Details and failure analysis: [docs/decisions.md](docs/decisions.md) (Step 6, Upgrade 1).
 
 ## How it works
 
@@ -38,7 +41,7 @@ question ─► hybrid search: dense cosine (numpy) + BM25 ─► Reciprocal Ran
 | `app.py` | Streamlit UI (upload, index, chat) |
 | `eval.py` | Scores retrieval and answers against `eval/questions.csv` |
 
-Everything is stored in one SQLite file (`data/ipolens.db`). There is no vector database, because an exact numpy search over ~3.4k vectors takes under 5 ms. Why each choice was made, and what the alternatives were: [docs/decisions.md](docs/decisions.md).
+Everything is stored in one SQLite file (`data/ipolens.db`). There is no vector database, because an exact numpy search over ~9.3k vectors (3 DRHPs) takes a few milliseconds. Why each choice was made, and what the alternatives were: [docs/decisions.md](docs/decisions.md).
 
 ## Setup (Windows)
 
@@ -57,7 +60,8 @@ python -m streamlit run app.py          # UI: upload a DRHP, then ask questions
 python ingest.py nlc_dhrp.pdf           # or the command line: extract and chunk
 python store.py "objects of the issue"  # embed and index, then test a search
 python rag.py "Who are the promoters?"  # answer with citations
-python eval.py --label my-change        # score against eval/questions.csv, logged to eval/history.csv
+python eval.py --label my-change        # score all 30 questions, per type; logged to eval/results.csv + eval/history.csv
+python eval.py --label x --type text    # or only one type (--doc filters by document)
 ```
 
 Indexing a 500-page DRHP takes about 11 minutes on a laptop GPU or CPU. This happens once per document.
@@ -68,11 +72,13 @@ Indexing a 500-page DRHP takes about 11 minutes on a laptop GPU or CPU. This hap
 - Citations are checked per page, not per claim.
 - The Groq free tier allows about 3 questions per minute, and the app waits and retries automatically.
 - When a document gives a figure on two bases (e.g. Restated vs Proforma revenue), the answer may mention only one.
-- The eval has 10 questions: a smoke test, accurate to about ±1 because of run-to-run variation in the model's answers.
+- Text questions fail when the question's words differ from the document's (see Results).
+- PDFs with a damaged text layer (dropped letters, broken numbers) would need OCR. One such DRHP was rejected for the eval.
+- The eval uses ~100k Groq tokens per full run, about half the free tier's 200k/day, and the model's answers vary a little between runs (about ±1 question).
 
 ## Next steps (measure each with `eval.py`)
 
-1. Grow the eval to 50+ questions, run each 3 times and report the mean.
+1. Query rewriting: restate the question in the DRHP's vocabulary before searching. This targets the text failures.
 2. Table-aware extraction (`page.find_tables()`) for the financial statement pages.
 3. Prompt rule: "if a figure is reported on more than one basis, give all of them".
 4. A reranker on the top ~20 candidates, and per-claim citation checks.
