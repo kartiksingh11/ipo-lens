@@ -1,0 +1,3 @@
+time,label,model,top_k,questions,retrieval_hit@k,answer_correct,cited_right_page,invalid_citations,avg_seconds
+2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,10,6/9 (67%),9/10 (90%),6/9 (67%),0,14.5
+2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,10,9/9 (100%),9/10 (90%),8/9 (89%),0,12.3

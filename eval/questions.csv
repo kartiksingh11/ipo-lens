@@ -1,0 +1,11 @@
+id,question,expected_pages,expected_answer,must_contain
+1,What are the objects of the offer?,110;111,Repayment/pre-payment of certain outstanding borrowings; general corporate purposes,borrowings;general corporate purposes
+2,What is the size of the fresh issue?,3;11;12;97;110,"Up to ₹33,000.00 million",33000
+3,Who are the promoters of the company?,6;261,"President of India acting through the Ministry of Coal, Government of India; and NLC India Limited",President of India;NLC India
+4,What is the face value of each equity share?,3;12;97;110,₹10 per equity share,₹10
+5,Who are the book running lead managers to the offer?,2;3;9,"SBI Capital Markets, HDFC Bank, IDBI Capital Markets & Securities, IIFL Capital Services",SBI Capital;HDFC Bank;IDBI Capital;IIFL Capital
+6,Who is the registrar to the offer?,2;3;14,KFin Technologies Limited,KFin Technologies
+7,How many equity shares are offered in the offer for sale and by whom?,3;12;97,"Up to 100,000,000 equity shares by NLC India Limited (Promoter Selling Shareholder)",100000000;NLC India
+8,What was the revenue from operations in the latest financial year?,77;80;122;199;208;269;409;411;414,"Fiscal 2026: ₹1,726.41 million Restated (operations began Jan 1, 2026) or ₹7,297.81 million Proforma Carved-Out Combined; ideally both",7297.81|1726.41
+9,How much of the net proceeds will be used to repay borrowings?,110;111,"₹24,750.00 million",24750
+10,What is the grey market premium of this IPO?,,Not in the document (GMP is unofficial and never appears in a DRHP),NOT_FOUND
