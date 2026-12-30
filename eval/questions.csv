@@ -1,11 +1,47 @@
-id,question,expected_pages,expected_answer,must_contain
-1,What are the objects of the offer?,110;111,Repayment/pre-payment of certain outstanding borrowings; general corporate purposes,borrowings;general corporate purposes
-2,What is the size of the fresh issue?,3;11;12;97;110,"Up to ₹33,000.00 million",33000
-3,Who are the promoters of the company?,6;261,"President of India acting through the Ministry of Coal, Government of India; and NLC India Limited",President of India;NLC India
-4,What is the face value of each equity share?,3;12;97;110,₹10 per equity share,₹10
-5,Who are the book running lead managers to the offer?,2;3;9,"SBI Capital Markets, HDFC Bank, IDBI Capital Markets & Securities, IIFL Capital Services",SBI Capital;HDFC Bank;IDBI Capital;IIFL Capital
-6,Who is the registrar to the offer?,2;3;14,KFin Technologies Limited,KFin Technologies
-7,How many equity shares are offered in the offer for sale and by whom?,3;12;97,"Up to 100,000,000 equity shares by NLC India Limited (Promoter Selling Shareholder)",100000000;NLC India
-8,What was the revenue from operations in the latest financial year?,77;80;122;199;208;269;409;411;414,"Fiscal 2026: ₹1,726.41 million Restated (operations began Jan 1, 2026) or ₹7,297.81 million Proforma Carved-Out Combined; ideally both",7297.81|1726.41
-9,How much of the net proceeds will be used to repay borrowings?,110;111,"₹24,750.00 million",24750
-10,What is the grey market premium of this IPO?,,Not in the document (GMP is unofficial and never appears in a DRHP),NOT_FOUND
+id,doc,type,question,expected_pages,expected_answer,must_contain
+nlc-01,nlc_dhrp.pdf,text,What are the objects of the offer?,110;111,Repayment/pre-payment of certain outstanding borrowings; general corporate purposes,borrowings;general corporate purposes
+nlc-02,nlc_dhrp.pdf,number,What is the size of the fresh issue?,1;3;11;12;73;97;110;472,"Up to ₹33,000.00 million",33000
+nlc-03,nlc_dhrp.pdf,text,Who are the promoters of the company?,6;261,"President of India acting through the Ministry of Coal, Government of India; and NLC India Limited",President of India;NLC India
+nlc-04,nlc_dhrp.pdf,number,What is the face value of each equity share?,1;3;5;7;9;11;12;14;30;33;37;39;43;61;73;74;95;96;97;99;100;101;102;106;107;108;110;113;117;118;119;120;180;231;237;238;239;240;258;277;278;294;295;296;299;305;312;352;353;355;360;361;367;379;383;397;398;399;413;415;416;417;418;420;422;423;424;425;429;438;440;456;458;459;463;465;468;472;473;475;478;488,₹10 per equity share,₹10
+nlc-05,nlc_dhrp.pdf,text,Who are the book running lead managers to the offer?,2;3;9,"SBI Capital Markets, HDFC Bank, IDBI Capital Markets & Securities, IIFL Capital Services",SBI Capital;HDFC Bank;IDBI Capital;IIFL Capital
+nlc-06,nlc_dhrp.pdf,text,Who is the registrar to the offer?,2;3;14,KFin Technologies Limited,KFin Technologies
+nlc-07,nlc_dhrp.pdf,number,How many equity shares are offered in the offer for sale and by whom?,1;3;12;73;97;231;294;352;449,"Up to 100,000,000 equity shares by NLC India Limited (Promoter Selling Shareholder)",100000000;NLC India
+nlc-08,nlc_dhrp.pdf,number,What was the revenue from operations in the latest financial year?,30;39;41;77;80;120;121;122;191;199;208;269;300;315;328;356;369;381;386;387;391;392;393;407;408;409;411;414,"Fiscal 2026: ₹1,726.41 million Restated (operations began Jan 1, 2026) or ₹7,297.81 million Proforma Carved-Out Combined; ideally both",7297.81|1726.41
+nlc-09,nlc_dhrp.pdf,number,How much of the net proceeds will be used to repay borrowings?,110;111;112;125;193,"₹24,750.00 million",24750
+nlc-10,nlc_dhrp.pdf,not_found,What is the grey market premium of this IPO?,,Not in the document (GMP is unofficial and never appears in a DRHP),NOT_FOUND
+sg-01,sunil_gold_drhp.pdf,text,What are the objects of the offer?,132;133,Funding working capital requirements; general corporate purposes,working capital;general corporate purposes
+sg-02,sunil_gold_drhp.pdf,text,Who are the promoters of the company?,1;8,"Prem Mohanlal Jain, Shrenik Mohanlal Jain and Anil Mohanlal Jain",Prem Mohanlal Jain;Shrenik Mohanlal Jain;Anil Mohanlal Jain
+sg-03,sunil_gold_drhp.pdf,text,Who manufactures the company's jewellery and why is that a risk?,34;35,Third-party Karigars (artisans); loss of or disruption at Karigars could hurt the business,Karigar
+sg-04,sunil_gold_drhp.pdf,text,What is the risk related to the unsecured loans from the Promoters?,49,Promoter loans are interest-free and repayable on demand; repayment at short notice could strain liquidity,repayable on demand
+sg-05,sunil_gold_drhp.pdf,number,What was the revenue from operations in Fiscal 2026?,37;42;46;54;73;78;99;146;149;151;152;153;222;228;229;230;233;238;239;307;338;350;376;377;378;397;399;400,"₹13,419.49 million",13419.49
+sg-06,sunil_gold_drhp.pdf,number,What was the profit after tax in Fiscal 2026?,54;99;146;151;152;153;222;231;233;307;310;333;341;353;379;394;396;398;400;401,₹934.22 million (ratio tables); ₹934.06 million in the reserves note,934.22|934.06
+sg-07,sunil_gold_drhp.pdf,number,What were the total outstanding borrowings as of August 20 2026?,47;373,"₹1,892.46 million",1892.46
+sg-08,sunil_gold_drhp.pdf,number,How much of the net proceeds will fund working capital requirements?,37;133;135;138;240;381,"₹2,200.00 million",2200
+sg-09,sunil_gold_drhp.pdf,number,What share of revenue from operations came from the top 10 customers in Fiscal 2026?,32;33;250;251;380;412,74.37%,74.37
+sg-10,sunil_gold_drhp.pdf,not_found,What was the company's revenue from operations in Fiscal 2015?,,Not in the document (only Fiscals 2024-2026 are reported),NOT_FOUND
+mo-01,maharashtra_oil_drhp.pdf,text,What are the objects of the offer?,142;143,Nandurbar facility modernisation; Dhule refinery upgradation and packaging unit; Gangakhed facility modernisation; working capital; general corporate purposes,Nandurbar;Dhule;Gangakhed;working capital
+mo-02,maharashtra_oil_drhp.pdf,text,Who are the promoters of the company?,1;3;6;127;353,"Basantlal Shankarlal Agrawal, Manoj Basantlal Agrawal, Vandana Manoj Agrawal, Shailendra Basantlal Agrawal, Alkesh Basantlal Agrawal, Omprakash Shankarlal Agrawal, Ashok Shankarlal Agrawal and Kasim Abdul Samad Balesaria",Basantlal Shankarlal Agrawal;Kasim Abdul Samad Balesaria
+mo-03,maharashtra_oil_drhp.pdf,text,What is the company's primary raw material and where is it sourced from?,30;31;303,"Soyabean seed, sourced predominantly from local farmers and traders",soyabean|soybean|soya bean;farmers
+mo-04,maharashtra_oil_drhp.pdf,text,How can weather conditions affect the company's business?,47,"Heavy rainfall, drought or dry weather can reduce soyabean yield, the primary raw material",rain;soyabean|soybean
+mo-05,maharashtra_oil_drhp.pdf,number,What was the revenue from operations in Fiscal 2026?,86;180;181;186;256;257;258;265;272;373;404;443;444;446;463;464,"₹22,115.37 million",22115.37
+mo-06,maharashtra_oil_drhp.pdf,number,What was the profit after tax in Fiscal 2026?,86;181;186;256;265;272;373;374;431;433;435;443;444;445;463;465,₹862.22 million,862.22
+mo-07,maharashtra_oil_drhp.pdf,number,What were the total borrowings as of March 31 2026?,181;186;256;265;272;376;423;426;427;443;444;468;470;473,"₹2,853.88 million",2853.88
+mo-08,maharashtra_oil_drhp.pdf,number,How much of the net proceeds will fund working capital requirements?,57;114;143;144;171;245;311;326;333;401;434;474,"₹1,250.00 million",1250
+mo-09,maharashtra_oil_drhp.pdf,number,What percentage of total expenses did the cost of materials consumed represent in Fiscal 2026?,30;31;439,77.11%,77.11
+mo-10,maharashtra_oil_drhp.pdf,not_found,What will be the company's market capitalisation after listing?,,Not in the document (the offer price is not yet fixed in a DRHP),NOT_FOUND
+nlc-11,nlc_dhrp.pdf,table,What were the proforma finance costs in Fiscal 2024?,42;80;81;204;328;331;357;385;386;392;393;411;419,"₹1,860.42 million",1860.42
+nlc-12,nlc_dhrp.pdf,table,What was the proforma Net Debt/EBITDA ratio in Fiscal 2025?,42;122;125;191;199;393,1.99 times,1.99
+nlc-13,nlc_dhrp.pdf,table,What was the proforma depreciation and amortisation expense in Fiscal 2025?,80;81;328;331;357;386;392;393;411;415;418,"₹2,453.37 million",2453.37
+sg-11,sunil_gold_drhp.pdf,table,What were the finance costs in Fiscal 2025?,99;307;339;369;397;399;400;401;402,₹75.06 million,75.06
+sg-12,sunil_gold_drhp.pdf,table,What was the cost of material consumed in Fiscal 2024?,99;307;338;367;397;401;402,"₹2,925.70 million",2925.70
+sg-13,sunil_gold_drhp.pdf,table,What was the total tax expense in Fiscal 2026?,99;307;340;362;397;400;401,₹332.58 million,332.58
+mo-11,maharashtra_oil_drhp.pdf,table,What was the revenue from export sales in Fiscal 2025?,53;55;56;181;186;256;264;278;404;430;440;464,"₹2,351.83 million",2351.83
+mo-12,maharashtra_oil_drhp.pdf,table,What was the return on capital employed in Fiscal 2024?,181;258;265;272;443;446,8.07%,8.07
+mo-13,maharashtra_oil_drhp.pdf,table,What was the EBITDA margin in Fiscal 2025?,181;186;258;265;272;443;444,6.67%,6.67
+mo-14,maharashtra_oil_drhp.pdf,table,What was the net asset value per equity share in Fiscal 2026?,179;180;181;187;265;272;435;443;446,₹20.68,20.68
+nlc-14,nlc_dhrp.pdf,image,What is the weighted average tariff for FDRE round-the-clock (RTC) tenders?,177,INR 4.21 per unit,4.21
+nlc-15,nlc_dhrp.pdf,image,What factors restrain power demand in India?,149,Energy efficiency; transmission and distribution loss reduction; off-grid RE generation; reduced electricity intensity,energy efficiency;loss reduction;electricity intensity
+nlc-16,nlc_dhrp.pdf,image,Which project types come under complex (RE + storage) renewable tenders?,174,Firm and dispatchable RE (FDRE); Round the Clock (RTC); Peak power supply (PPS),firm;round the clock;peak power
+mo-15,maharashtra_oil_drhp.pdf,image,What was the per capita GNDI of India in FY25?,205,"₹230,474",230474
+mo-16,maharashtra_oil_drhp.pdf,image,What was the size of the organic TVP market in FY24?,234,"₹6,290 million",6290
+mo-17,maharashtra_oil_drhp.pdf,image,What was India's real GDP in FY24?,198,₹280.01 trillion,280.01

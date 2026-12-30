@@ -1,3 +1,5 @@
-time,label,model,top_k,questions,retrieval_hit@k,answer_correct,cited_right_page,invalid_citations,avg_seconds
-2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,10,6/9 (67%),9/10 (90%),6/9 (67%),0,14.5
-2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,10,9/9 (100%),9/10 (90%),8/9 (89%),0,12.3
+time,label,model,top_k,questions,retrieval_hit@k,answer_correct,cited_right_page,invalid_citations,avg_seconds,acc_not_found,acc_number,acc_text,flagged_numbers,flagged_claims,avg_tokens,acc_image,acc_table
+2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,10,6/9 (67%),9/10 (90%),6/9 (67%),0,14.5,,,,,,,,
+2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,10,9/9 (100%),9/10 (90%),8/9 (89%),0,12.3,,,,,,,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,30,24/27 (89%),25/30 (83%),23/27 (85%),0,18.4,3/3 (100%),15/15 (100%),7/12 (58%),,,,,
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,46,42/43 (98%),42/46 (91%),39/43 (91%),0,18.4,3/3 (100%),14/15 (93%),9/12 (75%),1,0,3199,6/6 (100%),10/10 (100%)

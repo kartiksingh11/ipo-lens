@@ -1,0 +1,21 @@
+# API on http://localhost:8000/docs, UI on http://localhost:8501
+# Ollama runs on the host machine; ./data is shared with both containers.
+x-app: &app
+  build: .
+  image: ipo-lens
+  env_file: .env
+  environment:
+    OLLAMA_HOST: http://host.docker.internal:11434
+  extra_hosts:
+    - host.docker.internal:host-gateway
+  volumes:
+    - ./data:/app/data
+
+services:
+  api:
+    <<: *app
+    ports: ["127.0.0.1:8000:8000"]
+  ui:
+    <<: *app
+    command: streamlit run app.py --server.address 0.0.0.0 --server.headless true
+    ports: ["127.0.0.1:8501:8501"]

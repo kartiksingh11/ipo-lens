@@ -5,42 +5,68 @@ Ask questions about an Indian IPO offer document (DRHP) and get answers **with p
 > **Q:** What are the objects of the offer?
 > **A:** 1. Repayment/pre-payment of certain outstanding borrowings (page 110) 2. General corporate purposes (page 110)
 
-## Results (10 hand-labelled questions on a 521-page DRHP)
+## Results
 
-| Retrieval: right page in top 5 | Answers correct | Hallucinated citations | Avg latency |
+46 labelled questions on 3 DRHPs (1,609 pages: power, jewellery, edible oil).
+
+| Question type | v1 (text only) | v2 (text + tables + charts) |
+|---|---|---|
+| Text | 9/12 | 10/12 |
+| Number | 15/15 | 14/15 |
+| Not in the document (must refuse) | 3/3 | 3/3 |
+| Table | 8/10 | **10/10** |
+| Chart or diagram | not measured | **6/6** |
+| **Total** | 35/40 | **43/46 (93%)** |
+
+The right page was retrieved for **42 of 43** answerable questions (98%), and no answer cited a page that was not retrieved.
+The logged run shows 42/46; one more answer was correct but used a spelling ("soya bean") the labels did not accept.
+
+**Optional search steps** (37 text, number and table questions). Neither found more pages, so both are off by default:
+
+| Search | Right page found | MRR | Extra time per search |
 |---|---|---|---|
-| **9/9 (100%)** | **9/10 (90%)** | **0** | ~2 s (12 s including free-tier rate-limit waits) |
+| **Hybrid (default)** | **36/37** | 0.86 | - |
+| + query rewriting | 36/37 | 0.82 | one LLM call |
+| + MiniLM reranker | 35/37 | 0.81 | 5 s |
+| + MiniLM reranker, fused with hybrid rank | 36/37 | 0.90 | 5 s |
 
-Questions include amounts, names, lists, financials, and one whose answer is not in a DRHP (grey market premium), which the system correctly refuses to answer. Details: [docs/decisions.md](docs/decisions.md#step-6-evaluation-evalpy-evalquestionscsv).
+Failure analysis and the reasons behind each choice: [docs/decisions.md](docs/decisions.md).
 
 ## How it works
 
 ```
-PDF ─► ingest.py ─► pages ─► ~800-char chunks (150 overlap, never cross a page)
-                                        │
-                     store.py ◄─────────┘  nomic-embed-text vectors (local Ollama) + SQLite FTS5 keyword index
-                        │
-question ─► hybrid search: dense cosine (numpy) + BM25 ─► Reciprocal Rank Fusion ─► top 5
-                        │
-                     rag.py: expand each hit with neighbouring chunks ─► strict prompt
-                        │    ("answer ONLY from context, cite (page X), else 'Not found'")
-                        ▼
-                     LLM (Groq gpt-oss-20b, temp 0) ─► code checks cited pages were actually retrieved
-                        │
-                     app.py: Streamlit chat, cited pages, source passages shown
+PDF ─► ingest.py   classify each page, then:
+        ├─ extract_text()     text chunks with page and section
+        ├─ extract_tables()   clean markdown tables + a short search summary
+        └─ describe_image()   vision model describes charts and scanned pages
+                 │
+       store.py  ▼  one SQLite file: chunks, nomic-embed-text vectors, FTS5 keyword index
+                 │
+question ─► retrieve.py   rewrite query ─► dense + BM25 ─► Reciprocal Rank Fusion ─► rerank ─► top 5 + context
+                 │
+          rag.py ▼  grounded prompt ─► answer with (page X) citations, or "Not found"
+                 │
+        checks.py▼  cited pages retrieved?  figures in the source?  claims supported?
+                 │
+       app.py (Streamlit UI)  ·  api.py (FastAPI)
 ```
 
 | File | Job |
 |---|---|
-| `ingest.py` | PDF → page text → chunks, in SQLite |
-| `store.py` | Embeddings, keyword index, hybrid search |
-| `rag.py` | Expansion, prompt, LLM call, citation check |
-| `app.py` | Streamlit UI (upload, index, chat) |
-| `eval.py` | Scores retrieval and answers against `eval/questions.csv` |
+| `config.py` | All settings |
+| `db.py` | SQLite schema |
+| `ingest.py` | PDF → text, table and image chunks |
+| `store.py` | Embeddings, keyword index, dense and keyword search |
+| `retrieve.py` | Query rewriting, rank fusion, reranking, context building |
+| `llm.py` | Every model call (Groq, or local Ollama as fallback) |
+| `rag.py` | Answer pipeline and request log |
+| `checks.py` | Citation, figure and claim checks |
+| `analysis.py` | IPO overview, financial trends and red flags, each checked against its page |
+| `report.py` | PDF report |
+| `app.py`, `api.py` | Streamlit UI and REST API |
+| `eval.py` | Scores search and answers against `eval/questions.csv` |
 
-Everything is stored in one SQLite file (`data/ipolens.db`). There is no vector database, because an exact numpy search over ~3.4k vectors takes under 5 ms. Why each choice was made, and what the alternatives were: [docs/decisions.md](docs/decisions.md).
-
-## Setup (Windows)
+## Setup
 
 1. Python 3.10+ and [Ollama](https://ollama.com), then:
    ```
@@ -48,31 +74,49 @@ Everything is stored in one SQLite file (`data/ipolens.db`). There is no vector 
    ollama pull nomic-embed-text
    ```
 2. Copy `.env.example` to `.env` and add a free [Groq API key](https://console.groq.com/keys).
-   Without a key, the app falls back to local Ollama `qwen2.5:3b` (needs about 8 GB+ of RAM).
+   Without a key, answers come from local Ollama `qwen2.5:3b` and images are skipped.
 
 ## Run
 
 ```
-python -m streamlit run app.py          # UI: upload a DRHP, then ask questions
-python ingest.py nlc_dhrp.pdf           # or the command line: extract and chunk
-python store.py "objects of the issue"  # embed and index, then test a search
-python rag.py "Who are the promoters?"  # answer with citations
-python eval.py --label my-change        # score against eval/questions.csv, logged to eval/history.csv
+python ingest.py nlc_dhrp.pdf                      # text and tables
+python ingest.py nlc_dhrp.pdf --images             # charts (resumable, uses the Groq vision model)
+python store.py                                    # embed and index
+
+python rag.py nlc_dhrp.pdf "Who are the promoters?"
+python analysis.py nlc_dhrp.pdf                    # cited analysis + PDF in data/reports/ (a few minutes)
+python -m streamlit run app.py                     # UI
+python -m uvicorn api:app                          # API, docs at http://localhost:8000/docs
+docker compose up --build                          # API and UI in Docker (Ollama stays on the host)
+
+python -m pytest                                   # needs requirements-dev.txt
+python eval.py --label my-change                   # score answers
+python eval.py --label x --retrieval-only          # score search only
 ```
 
-Indexing a 500-page DRHP takes about 11 minutes on a laptop GPU or CPU. This happens once per document.
+## IPO analysis
+
+`analysis.py` turns a DRHP into a cited research summary: business, IPO structure, promoters, risks, valuation data,
+financial trends, points to investigate and open questions.
+
+- Each step searches only the relevant DRHP sections, and its JSON output is validated with Pydantic.
+- Growth, margins and figure-based flags are calculated in Python, not by the LLM.
+- A statement is dropped if no retrieved page holds its figures. A wrong page number is corrected.
+- Strengths and concerns are picked from the checked statements, not rewritten.
+- There is no overall score and no advice to subscribe.
+
+Each question is logged to `data/logs/requests.jsonl` with its timings, token use and check results.
 
 ## Limitations
 
-- Tables are flattened to text. Complex financial tables can lose their row/column meaning.
-- Citations are checked per page, not per claim.
-- The Groq free tier allows about 3 questions per minute, and the app waits and retries automatically.
-- When a document gives a figure on two bases (e.g. Restated vs Proforma revenue), the answer may mention only one.
-- The eval has 10 questions: a smoke test, accurate to about ±1 because of run-to-run variation in the model's answers.
-
-## Next steps (measure each with `eval.py`)
-
-1. Grow the eval to 50+ questions, run each 3 times and report the mean.
-2. Table-aware extraction (`page.find_tables()`) for the financial statement pages.
-3. Prompt rule: "if a figure is reported on more than one basis, give all of them".
-4. A reranker on the top ~20 candidates, and per-claim citation checks.
+- **Known failures:** the NLC registrar (the right page is read, but the model says "Not found"), the Maharashtra Oil
+  promoters (confused with the promoter group), and one percentage of expenses (it quotes the percentage of revenue).
+- **Charts:** the vision model can put a value under the wrong year. The UI asks users to verify chart-based answers.
+- **IPO analysis:** not evaluated yet. The current version passes its unit tests but has not completed a real run; the
+  first version was checked by hand on one DRHP and then corrected (see docs/decisions.md). One run uses about 28,000 tokens.
+- **Checks:** figures are checked for presence in the source, not for the right row or meaning. The claim check has not
+  caught a real error so far; it passed one wrong answer.
+- **Groq free tier:** 100 requests a day each for the claim check and vision models, and 8,000 tokens a minute.
+  When the limit is hit, the claim check is skipped and the UI says so.
+- **Evaluation size:** 46 questions, so one question moves the total by about 2 points. Six chart questions is a small sample.
+- PDFs with a damaged text layer would need OCR.
