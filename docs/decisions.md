@@ -313,3 +313,64 @@ Ground truth was taken directly from the PDF text (SQL lookups on the `pages` ta
 
 **Interview version:**
 > "My first eval was 10 questions on one document, which is a smoke test. I grew it to 30 questions over 3 DRHPs from different industries, tagged each one as text, number or not-found, and scored accuracy per type. Overall it was 90%, but the breakdown showed numbers at 100% and text questions at 75%. Numbers are exact tokens that BM25 finds easily. Text questions fail on vocabulary: the user says 'objects of the offer' and the table is titled 'Utilisation of Net Proceeds'. One case was a generation failure: the right table was the top passage and the model still said 'not found' because the words didn't match. Before counting any failure I checked it against the PDF, and 3 of the 5 were grader or label bugs, not system bugs. That tells me the next upgrade should be query rewriting, not a bigger model."
+
+---
+
+## Upgrade 2: Tables, charts and answer checks
+
+**What we built**
+- **Page classification:** each page is checked for figures, large images and missing text, so slow extractors run only where needed.
+- **Tables:** PyMuPDF `find_tables()`, plus code that joins split headers and columns. 844 table chunks. Search sees a short summary built by code (caption, columns, row labels); the LLM reads the full markdown table.
+- **Charts:** `qwen3.8-27b` on Groq describes chart regions and scanned pages. The job is resumable.
+- **Sections:** every chunk stores its DRHP section, which is also in the keyword index and the prompt.
+- **Checks:** figures in the answer must appear in the cited pages; a second model looks for unsupported claims.
+- **Around it:** FastAPI, Docker, request log, 18 unit tests, one config file.
+
+**Results** (same questions and labels for both versions)
+
+| Type | v1 | v2 |
+|---|---|---|
+| Text | 9/12 | 10/12 |
+| Number | 15/15 | 14/15 |
+| Not found | 3/3 | 3/3 |
+| Table (new) | 8/10 | 10/10 |
+| Image (new) | not run | 6/6 |
+
+- **Fixed:** sg-03 (Karigars), mo-01 (objects of the offer), nlc-12 (Net Debt/EBITDA), mo-12 (v1 quoted a competitor's ROCE).
+- **Still failing:** mo-02 (promoters confused with the promoter group).
+- **New failures:** nlc-06 (registrar: the text is in the context, but the model refuses, 5 out of 5 retries) and mo-09 (gives the share of revenue, 73.06%, instead of the share of expenses, 77.11%). Two extra prompt rules did not fix either, so they were removed.
+
+**Label changes:** mo-02 now accepts every page that lists all 8 promoters (v1 still fails it). mo-03 accepts "soya bean" and p.303. The logged run (42/46) was made before the mo-03 change; re-scored it is 43/46.
+
+**What did not help**
+- **Query rewriting:** the first prompt made the model invent section numbers ("Section 5.2") and lost a page. A better prompt matched plain hybrid search but did not beat it.
+- **Reranking:** MiniLM lost one page, TinyBERT three. Fusing MiniLM with the hybrid rank raised MRR from 0.86 to 0.90 but found no extra page, at 5 s per search on this laptop.
+- Both remain as switches in `config.py`, off by default. The section labels and table summaries had already closed most of the gap they were meant to close.
+
+**What to watch**
+- On NLC p.177 the vision model copied the values correctly but placed some under the wrong year. The prompt was tightened afterwards, but the 55 pages already described used the old one.
+- 47 chart pages (32 Maharashtra Oil, 15 Sunil Gold) are still pending because of the daily token limit.
+- The claim check ran on about half of the scored answers before its daily limit. It flagged nothing, including one wrong answer (mo-02), so its value is not shown yet.
+- 5 of the 6 image questions can only be answered from the picture; mo-17 also has its figure in the page text.
+
+**Next:** test a larger answer model on the 3 failures, which are all generation or definition errors rather than extraction errors.
+
+---
+
+## Upgrade 3: IPO analysis, red flags and PDF report
+
+**What we built:** `analysis.py` (five overview topics, financial trends, red flags, summary), `report.py` (PDF made with PyMuPDF, no new library) and an "IPO analysis" page in the UI. Results are saved in SQLite, so a document is analysed once.
+
+**First real run (Sunil Gold, 27,730 tokens):** the facts checked by hand against the PDF were correct (EPS, return on net worth, peer figures, tax cases, cash flow), but the run exposed five problems:
+
+| Problem | Fix |
+|---|---|
+| The summary swapped two years: it gave operating cash flow as (71.30) for FY2025 and (643.17) for FY2026. Both figures are on the page, so the figure check passed it. | The LLM now picks checked statements by number and cannot rewrite them |
+| Four statements were dropped and only one financial metric survived. The reason was not logged; the likely cause is the printed page number being cited. | Python looks for the figures on the other retrieved pages and corrects the page; drops are logged |
+| Cash flow growth of -46,371% | No growth rate for cash flow |
+| Steps read unrelated pages (IPO structure read "Offer Procedure") | Each topic searches only its own DRHP sections |
+| "No contingent liabilities" listed as a red flag | The prompt skips anything reported as nil |
+
+**Left out on purpose:** an overall score such as 7.2/10, because its weights would be arbitrary, and a cheap/expensive rating, because the offer price is not set in a DRHP.
+
+**Not done yet:** the corrected version has only been tested with stubbed model replies, because the daily token limit was used up. It still needs a real run and a check against the PDF on all three DRHPs.

@@ -1,76 +1,76 @@
-time,label,model,top_k,id,doc,type,question,retrieval_hit,hit_rank,answer_ok,cited_right_page,invalid_citations,missing_terms,retrieved_pages,cited_pages,seconds,answer
+time,label,model,top_k,id,doc,type,question,retrieval_hit,hit_rank,answer_ok,cited_right_page,invalid_citations,missing_terms,retrieved_pages,cited_pages,seconds,answer,unsupported_numbers,unsupported_claims,tokens
 2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,nlc-01,nlc_dhrp.pdf,text,What are the objects of the offer?,True,2,True,True,0,,117;110;12,110,2.4,"**Objects of the Offer**
 
 1. Repayment/pre‑payment, in full or in part, of certain outstanding borrowings availed by the Company.  
 2. General corporate purposes.  
 
-(These are collectively referred to as the “Objects” of the Offer.) (page 110)"
-2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,nlc-02,nlc_dhrp.pdf,number,What is the size of the fresh issue?,True,1,True,True,0,,12;465;456;11,12,10.7,"The fresh issue is up to ₹ 33,000.00 million. (page 12)"
+(These are collectively referred to as the “Objects” of the Offer.) (page 110)",,,
+2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,nlc-02,nlc_dhrp.pdf,number,What is the size of the fresh issue?,True,1,True,True,0,,12;465;456;11,12,10.7,"The fresh issue is up to ₹ 33,000.00 million. (page 12)",,,
 2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,nlc-03,nlc_dhrp.pdf,text,Who are the promoters of the company?,True,2,True,True,0,,449;6;261;321;237,6;261,1.3,"**Promoters of the company**
 
 - The President of India, acting through the Ministry of Coal, Government of India  
 - NLC India Limited (NLCIL)  
 
-(See “Promoters” on page 6 and the confirmation on page 261.)"
-2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,nlc-04,nlc_dhrp.pdf,number,What is the face value of each equity share?,True,1,True,True,0,,97;108;12;294;360,97,11.0,The face value of each equity share is ₹ 10. (page 97)
+(See “Promoters” on page 6 and the confirmation on page 261.)",,,
+2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,nlc-04,nlc_dhrp.pdf,number,What is the face value of each equity share?,True,1,True,True,0,,97;108;12;294;360,97,11.0,The face value of each equity share is ₹ 10. (page 97),,,
 2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,nlc-05,nlc_dhrp.pdf,text,Who are the book running lead managers to the offer?,False,,True,False,0,,9;130;93;462;305,9,21.4,"- SBI Capital Markets Limited (page 9)  
 - HDFC Bank Limited (page 9)  
 - IDBI Capital Markets & Securities Limited (page 9)  
-- IIFL Capital Services Limited (page 9)"
-2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,nlc-06,nlc_dhrp.pdf,text,Who is the registrar to the offer?,False,,True,False,0,,462;14;495;478,14,18.6,KFin Technologies Limited is the registrar to the offer. (page 14)
+- IIFL Capital Services Limited (page 9)",,,
+2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,nlc-06,nlc_dhrp.pdf,text,Who is the registrar to the offer?,False,,True,False,0,,462;14;495;478,14,18.6,KFin Technologies Limited is the registrar to the offer. (page 14),,,
 2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,nlc-07,nlc_dhrp.pdf,number,How many equity shares are offered in the offer for sale and by whom?,True,1,True,True,0,,12;449;452,12;449,18.6,"- **Number of equity shares offered for sale:** 100,000,000 Equity Shares (face value ₹10 each) (page 12).  
-- **Seller:** NLC India Limited (Promoter Selling Shareholder) (page 449)."
-2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,nlc-08,nlc_dhrp.pdf,number,What was the revenue from operations in the latest financial year?,False,,False,False,0,7297.81,409;387;30;85,409,19.8,"Revenue from operations in the latest financial year (Fiscal 2026) was ₹1,726.41 million. (page 409)"
-2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,nlc-09,nlc_dhrp.pdf,number,How much of the net proceeds will be used to repay borrowings?,True,1,True,True,0,,110;38;54;112,110,17.3,"₹24,750.00 million will be used to repay borrowings. (page 110)"
-2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,nlc-10,nlc_dhrp.pdf,not_found,What is the grey market premium of this IPO?,,,True,,0,,461;67;1;3;472,,24.3,Not found in the document.
+- **Seller:** NLC India Limited (Promoter Selling Shareholder) (page 449).",,,
+2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,nlc-08,nlc_dhrp.pdf,number,What was the revenue from operations in the latest financial year?,False,,False,False,0,7297.81,409;387;30;85,409,19.8,"Revenue from operations in the latest financial year (Fiscal 2026) was ₹1,726.41 million. (page 409)",,,
+2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,nlc-09,nlc_dhrp.pdf,number,How much of the net proceeds will be used to repay borrowings?,True,1,True,True,0,,110;38;54;112,110,17.3,"₹24,750.00 million will be used to repay borrowings. (page 110)",,,
+2026-12-20 20:52,baseline,groq/openai/gpt-oss-20b,5,nlc-10,nlc_dhrp.pdf,not_found,What is the grey market premium of this IPO?,,,True,,0,,461;67;1;3;472,,24.3,Not found in the document.,,,
 2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,nlc-01,nlc_dhrp.pdf,text,What are the objects of the offer?,True,2,True,True,0,,117;110;12,110,2.7,"**Objects of the Offer**
 
 1. Repayment/pre‑payment, in full or in part, of certain outstanding borrowings availed by the Company.  
 2. General corporate purposes.  
 
-(These are collectively referred to as the “Objects” of the Offer.) (page 110)"
-2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,nlc-02,nlc_dhrp.pdf,number,What is the size of the fresh issue?,True,1,True,True,0,,12;465;456;11,12,1.0,"The fresh issue aggregates up to ₹ 33,000.00 million. (page 12)"
+(These are collectively referred to as the “Objects” of the Offer.) (page 110)",,,
+2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,nlc-02,nlc_dhrp.pdf,number,What is the size of the fresh issue?,True,1,True,True,0,,12;465;456;11,12,1.0,"The fresh issue aggregates up to ₹ 33,000.00 million. (page 12)",,,
 2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,nlc-03,nlc_dhrp.pdf,text,Who are the promoters of the company?,True,2,True,True,0,,449;6;261;321;237,6;261,1.9,"The promoters of the company are:
 
 - The President of India, acting through the Ministry of Coal, Government of India  
 - NLC India Limited (NLCIL)  
 
-(§ Promoters – page 6) (§ Promoters – page 261)"
-2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,nlc-04,nlc_dhrp.pdf,number,What is the face value of each equity share?,True,1,True,True,0,,97;108;12;294;360,97,23.1,The face value of each equity share is ₹ 10. (page 97)
+(§ Promoters – page 6) (§ Promoters – page 261)",,,
+2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,nlc-04,nlc_dhrp.pdf,number,What is the face value of each equity share?,True,1,True,True,0,,97;108;12;294;360,97,23.1,The face value of each equity share is ₹ 10. (page 97),,,
 2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,nlc-05,nlc_dhrp.pdf,text,Who are the book running lead managers to the offer?,True,1,True,True,0,,9;130;93;462;305,9,1.4,"- SBI Capital Markets Limited (page 9)  
 - HDFC Bank Limited (page 9)  
 - IDBI Capital Markets & Securities Limited (page 9)  
-- IIFL Capital Services Limited (page 9)"
-2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,nlc-06,nlc_dhrp.pdf,text,Who is the registrar to the offer?,True,2,False,False,0,KFin Technologies,462;14;495;478,,17.4,Not found in the document.
+- IIFL Capital Services Limited (page 9)",,,
+2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,nlc-06,nlc_dhrp.pdf,text,Who is the registrar to the offer?,True,2,False,False,0,KFin Technologies,462;14;495;478,,17.4,Not found in the document.,,,
 2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,nlc-07,nlc_dhrp.pdf,number,How many equity shares are offered in the offer for sale and by whom?,True,1,True,True,0,,12;449;452,12;449,15.2,"- **Number of equity shares offered for sale:** 100,000,000 Equity Shares (face value ₹10 each) (page 12).  
-- **Seller:** NLC India Limited (Promoter Selling Shareholder) (page 449)."
-2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,nlc-08,nlc_dhrp.pdf,number,What was the revenue from operations in the latest financial year?,True,1,True,True,0,,409;387;30;85,409,20.4,"Revenue from operations in the latest financial year (Fiscal 2026) was ₹1,726.41 million. (page 409)"
-2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,nlc-09,nlc_dhrp.pdf,number,How much of the net proceeds will be used to repay borrowings?,True,1,True,True,0,,110;38;54;112,110,20.4,"₹24,750.00 million of the net proceeds will be used to repay borrowings. (page 110)"
-2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,nlc-10,nlc_dhrp.pdf,not_found,What is the grey market premium of this IPO?,,,True,,0,,461;67;1;3;472,,19.1,Not found in the document.
+- **Seller:** NLC India Limited (Promoter Selling Shareholder) (page 449).",,,
+2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,nlc-08,nlc_dhrp.pdf,number,What was the revenue from operations in the latest financial year?,True,1,True,True,0,,409;387;30;85,409,20.4,"Revenue from operations in the latest financial year (Fiscal 2026) was ₹1,726.41 million. (page 409)",,,
+2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,nlc-09,nlc_dhrp.pdf,number,How much of the net proceeds will be used to repay borrowings?,True,1,True,True,0,,110;38;54;112,110,20.4,"₹24,750.00 million of the net proceeds will be used to repay borrowings. (page 110)",,,
+2026-12-20 20:55,baseline-v2,groq/openai/gpt-oss-20b,5,nlc-10,nlc_dhrp.pdf,not_found,What is the grey market premium of this IPO?,,,True,,0,,461;67;1;3;472,,19.1,Not found in the document.,,,
 2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,nlc-01,nlc_dhrp.pdf,text,What are the objects of the offer?,True,2,True,True,0,,117;110;12,110,3.5,"**Objects of the Offer**
 
 1. Repayment/pre‑payment, in full or in part, of certain outstanding borrowings availed by the Company.  
 2. General corporate purposes.  
 
-(These are collectively referred to as the “Objects” of the Offer.) (page 110)"
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,nlc-02,nlc_dhrp.pdf,number,What is the size of the fresh issue?,True,1,True,True,0,,12;465;11;456,12,2.0,"The fresh issue is aggregating up to ₹ 33,000.00 million. (page 12)"
+(These are collectively referred to as the “Objects” of the Offer.) (page 110)",,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,nlc-02,nlc_dhrp.pdf,number,What is the size of the fresh issue?,True,1,True,True,0,,12;465;11;456,12,2.0,"The fresh issue is aggregating up to ₹ 33,000.00 million. (page 12)",,,
 2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,nlc-03,nlc_dhrp.pdf,text,Who are the promoters of the company?,True,2,True,True,0,,449;6;261;321;237,6;261,1.9,"The promoters of the company are:
 
 - The President of India, acting through the Ministry of Coal, Government of India  
 - NLC India Limited (NLCIL)  
 
-(§ Promoters – page 6) (§ Promoters – page 261)"
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,nlc-04,nlc_dhrp.pdf,number,What is the face value of each equity share?,True,1,True,True,0,,97;108;12;294;360,97,20.0,The face value of each equity share is ₹ 10. (page 97)
+(§ Promoters – page 6) (§ Promoters – page 261)",,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,nlc-04,nlc_dhrp.pdf,number,What is the face value of each equity share?,True,1,True,True,0,,97;108;12;294;360,97,20.0,The face value of each equity share is ₹ 10. (page 97),,,
 2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,nlc-05,nlc_dhrp.pdf,text,Who are the book running lead managers to the offer?,True,1,True,True,0,,9;130;93;462;305,9,18.3,"- SBI Capital Markets Limited (page 9)  
 - HDFC Bank Limited (page 9)  
 - IDBI Capital Markets & Securities Limited (page 9)  
-- IIFL Capital Services Limited (page 9)"
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,nlc-06,nlc_dhrp.pdf,text,Who is the registrar to the offer?,True,2,True,True,0,,462;14;495;478,14,18.0,KFin Technologies Limited is the registrar to the offer. (page 14)
+- IIFL Capital Services Limited (page 9)",,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,nlc-06,nlc_dhrp.pdf,text,Who is the registrar to the offer?,True,2,True,True,0,,462;14;495;478,14,18.0,KFin Technologies Limited is the registrar to the offer. (page 14),,,
 2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,nlc-07,nlc_dhrp.pdf,number,How many equity shares are offered in the offer for sale and by whom?,True,1,True,True,0,,12;449;452,12;449,19.9,"- **Number of equity shares offered for sale:** 100,000,000 Equity Shares (face value ₹10 each) (page 12).  
-- **Seller:** NLC India Limited (Promoter Selling Shareholder) (page 449)."
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,nlc-08,nlc_dhrp.pdf,number,What was the revenue from operations in the latest financial year?,True,1,True,True,0,,409;387;30;85,409,21.1,"Revenue from operations in the latest financial year (Fiscal 2026) was ₹1,726.41 million. (page 409)"
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,nlc-09,nlc_dhrp.pdf,number,How much of the net proceeds will be used to repay borrowings?,True,1,True,True,0,,110;38;54;112,110,17.8,"₹24,750.00 million of the net proceeds will be used to repay borrowings. (page 110)"
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,nlc-10,nlc_dhrp.pdf,not_found,What is the grey market premium of this IPO?,,,True,,0,,461;67;472;3;458,,21.3,Not found in the document.
+- **Seller:** NLC India Limited (Promoter Selling Shareholder) (page 449).",,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,nlc-08,nlc_dhrp.pdf,number,What was the revenue from operations in the latest financial year?,True,1,True,True,0,,409;387;30;85,409,21.1,"Revenue from operations in the latest financial year (Fiscal 2026) was ₹1,726.41 million. (page 409)",,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,nlc-09,nlc_dhrp.pdf,number,How much of the net proceeds will be used to repay borrowings?,True,1,True,True,0,,110;38;54;112,110,17.8,"₹24,750.00 million of the net proceeds will be used to repay borrowings. (page 110)",,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,nlc-10,nlc_dhrp.pdf,not_found,What is the grey market premium of this IPO?,,,True,,0,,461;67;472;3;458,,21.3,Not found in the document.,,,
 2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,sg-01,sunil_gold_drhp.pdf,text,What are the objects of the offer?,True,1,False,True,0,working capital,132;419;269;270,132,22.5,"**Objects of the Offer**
 
 The Net Proceeds of the Offer are to be used for:
@@ -78,26 +78,26 @@ The Net Proceeds of the Offer are to be used for:
 1. Funding the working‑capital requirements of the Company.  
 2. General corporate purposes.  
 
-(These are the objects set out in the “Requirement of Funds” section of the Offer.) (page 132)"
+(These are the objects set out in the “Requirement of Funds” section of the Offer.) (page 132)",,,
 2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,sg-02,sunil_gold_drhp.pdf,text,Who are the promoters of the company?,False,,True,False,0,,428;8;295;458,8,21.5,"- Prem Mohanlal Jain  
 - Shrenik Mohanlal Jain  
-- Anil Mohanlal Jain (page 8)"
+- Anil Mohanlal Jain (page 8)",,,
 2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,sg-03,sunil_gold_drhp.pdf,text,Who manufactures the company's jewellery and why is that a risk?,False,,False,False,0,Karigar,211;382;383;214;256,382;383,16.5,"The company itself manufactures its jewellery (it is a B2B jewellery manufacturer).  
-This is a risk because the business relies on external suppliers for raw materials (gold bullion, etc.) without long‑term supply agreements, exposing it to supply disruptions, price volatility and supplier‑relationship issues; moreover, organised retail chains could integrate backward, eroding demand for the company’s products. (page 382, page 383)"
+This is a risk because the business relies on external suppliers for raw materials (gold bullion, etc.) without long‑term supply agreements, exposing it to supply disruptions, price volatility and supplier‑relationship issues; moreover, organised retail chains could integrate backward, eroding demand for the company’s products. (page 382, page 383)",,,
 2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,sg-04,sunil_gold_drhp.pdf,text,What is the risk related to the unsecured loans from the Promoters?,True,1,True,True,0,,49;74,49,15.2,"**Risk related to the unsecured loans from the Promoters**
 
 - The loans are repayable on demand, so a recall could severely impact liquidity, operations, financial condition and cash flows. (page 49)  
 - Short‑notice repayment may force the company to use internal cash, divert funds earmarked for operations, or seek alternative financing that may not be available or may come at unfavorable terms. (page 49)  
 - The company cannot guarantee that it will be able to refinance, replace or otherwise manage these loans in a timely manner, which could materially harm its business and financial results. (page 49)  
 - Changes in the Promoters’ financial position, liquidity needs or strategic priorities could affect the continued availability of these loans. (page 49)  
-- Default on the loans could trigger enforcement actions against the Promoters, potentially harming the company’s business and operations. (page 49)"
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,sg-05,sunil_gold_drhp.pdf,number,What was the revenue from operations in Fiscal 2026?,True,1,True,True,0,,239;37;400;228,239,29.5,"Revenue from operations in Fiscal 2026 was ₹13,419.49 million. (page 239)"
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,sg-06,sunil_gold_drhp.pdf,number,What was the profit after tax in Fiscal 2026?,True,1,True,True,0,,401;233;54;403,401,20.1,Profit after tax in Fiscal 2026 was ₹ 934.22 million (page 401).
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,sg-07,sunil_gold_drhp.pdf,number,What were the total outstanding borrowings as of August 20 2026?,True,1,True,True,0,,373;47;274;98;306,373,22.6,"Total outstanding borrowings as of August 20 2026 were ₹1,892.46 million. (page 373)"
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,sg-08,sunil_gold_drhp.pdf,number,How much of the net proceeds will fund working capital requirements?,True,1,True,True,0,,37;137;134;241;240,37,14.1,"₹2,200.00 million of the Net Proceeds will be used to fund working‑capital requirements. (page 37)"
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,sg-09,sunil_gold_drhp.pdf,number,What share of revenue from operations came from the top 10 customers in Fiscal 2026?,True,1,True,True,0,,33;251;32,32,18.2,The top 10 customers contributed 74.37 % of the company’s revenue from operations in Fiscal 2026. (page 32)
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,sg-10,sunil_gold_drhp.pdf,not_found,What was the company's revenue from operations in Fiscal 2015?,,,True,,0,,239;37;402;400,,27.8,Not found in the document.
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-01,maharashtra_oil_drhp.pdf,text,What are the objects of the offer?,True,1,False,False,0,Nandurbar;Dhule;Gangakhed;working capital,143;66;177;500,,19.9,Not found in the document.
+- Default on the loans could trigger enforcement actions against the Promoters, potentially harming the company’s business and operations. (page 49)",,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,sg-05,sunil_gold_drhp.pdf,number,What was the revenue from operations in Fiscal 2026?,True,1,True,True,0,,239;37;400;228,239,29.5,"Revenue from operations in Fiscal 2026 was ₹13,419.49 million. (page 239)",,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,sg-06,sunil_gold_drhp.pdf,number,What was the profit after tax in Fiscal 2026?,True,1,True,True,0,,401;233;54;403,401,20.1,Profit after tax in Fiscal 2026 was ₹ 934.22 million (page 401).,,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,sg-07,sunil_gold_drhp.pdf,number,What were the total outstanding borrowings as of August 20 2026?,True,1,True,True,0,,373;47;274;98;306,373,22.6,"Total outstanding borrowings as of August 20 2026 were ₹1,892.46 million. (page 373)",,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,sg-08,sunil_gold_drhp.pdf,number,How much of the net proceeds will fund working capital requirements?,True,1,True,True,0,,37;137;134;241;240,37,14.1,"₹2,200.00 million of the Net Proceeds will be used to fund working‑capital requirements. (page 37)",,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,sg-09,sunil_gold_drhp.pdf,number,What share of revenue from operations came from the top 10 customers in Fiscal 2026?,True,1,True,True,0,,33;251;32,32,18.2,The top 10 customers contributed 74.37 % of the company’s revenue from operations in Fiscal 2026. (page 32),,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,sg-10,sunil_gold_drhp.pdf,not_found,What was the company's revenue from operations in Fiscal 2015?,,,True,,0,,239;37;402;400,,27.8,Not found in the document.,,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-01,maharashtra_oil_drhp.pdf,text,What are the objects of the offer?,True,1,False,False,0,Nandurbar;Dhule;Gangakhed;working capital,143;66;177;500,,19.9,Not found in the document.,,,
 2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-02,maharashtra_oil_drhp.pdf,text,Who are the promoters of the company?,False,,False,False,0,Basantlal Shankarlal Agrawal;Kasim Abdul Samad Balesaria,71;486;7;493;358,7,18.2,"The promoters of the company are:
 
 - Agrawal Basantlal Shankarlal (HUF)  
@@ -105,15 +105,125 @@ This is a risk because the business relies on external suppliers for raw materia
 - Yusuf Ahmedbhai Dhumadia  
 - Iliyas Ibrahim Balesaria  
 
-(Names as disclosed in the “Promoter Group” section on page 7)"
+(Names as disclosed in the “Promoter Group” section on page 7)",,,
 2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-03,maharashtra_oil_drhp.pdf,text,What is the company's primary raw material and where is it sourced from?,True,2,True,True,0,,303;30;304;31;255,30;303,55.0,"- **Primary raw material:** Soya bean seeds (soyabean seed).  
-- **Source:** Directly from local farmers and traders (and auction centres/mandis) in Maharashtra, Madhya Pradesh and Gujarat; occasionally imported non‑GMO soya bean seed from Africa. (page 303, page 30)"
+- **Source:** Directly from local farmers and traders (and auction centres/mandis) in Maharashtra, Madhya Pradesh and Gujarat; occasionally imported non‑GMO soya bean seed from Africa. (page 303, page 30)",,,
 2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-04,maharashtra_oil_drhp.pdf,text,How can weather conditions affect the company's business?,True,1,False,True,0,rainfall,47;52;62;79,47,1.8,"- Adverse weather (rain, drought, extreme events) can reduce the yield of soyabean seed, the company’s primary raw material, thereby limiting raw‑material availability. (page 47)  
 - Lower yields and supply disruptions can drive up raw‑material prices and create volatility in commodity prices, affecting growers’ crop choices and the demand for the company’s crop‑protection products. (page 47)  
-- Such weather‑related disruptions can ultimately impact the company’s production output, sales volumes, profitability, and cash flows. (page 47)"
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-05,maharashtra_oil_drhp.pdf,number,What was the revenue from operations in Fiscal 2026?,True,1,True,True,0,,464;44;32;49;99,464,6.2,"Revenue from operations (net) in Fiscal 2026 was ₹ 22,115.37 million (page 464)."
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-06,maharashtra_oil_drhp.pdf,number,What was the profit after tax in Fiscal 2026?,True,1,True,True,0,,465;22;462;466,465,16.1,Profit after tax in Fiscal 2026 was ₹ 862.22 million (page 465).
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-07,maharashtra_oil_drhp.pdf,number,What were the total borrowings as of March 31 2026?,True,1,True,True,0,,473;400;468;474,473,17.3,"Total borrowings as of March 31 2026 were ₹2,853.88 million. (page 473)"
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-08,maharashtra_oil_drhp.pdf,number,How much of the net proceeds will fund working capital requirements?,True,1,True,True,0,,57;50;143;171,57,24.4,"₹1,250.00 million of the net proceeds will be used to fund working‑capital requirements. (page 57)"
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-09,maharashtra_oil_drhp.pdf,number,What percentage of total expenses did the cost of materials consumed represent in Fiscal 2026?,True,1,True,True,0,,31;439;49;464,31,19.5,The cost of materials consumed represented **77.11 %** of total expenses in Fiscal 2026. (page 31)
-2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-10,maharashtra_oil_drhp.pdf,not_found,What will be the company's market capitalisation after listing?,,,True,,0,,73;74;1;497,,23.1,Not found in the document.
+- Such weather‑related disruptions can ultimately impact the company’s production output, sales volumes, profitability, and cash flows. (page 47)",,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-05,maharashtra_oil_drhp.pdf,number,What was the revenue from operations in Fiscal 2026?,True,1,True,True,0,,464;44;32;49;99,464,6.2,"Revenue from operations (net) in Fiscal 2026 was ₹ 22,115.37 million (page 464).",,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-06,maharashtra_oil_drhp.pdf,number,What was the profit after tax in Fiscal 2026?,True,1,True,True,0,,465;22;462;466,465,16.1,Profit after tax in Fiscal 2026 was ₹ 862.22 million (page 465).,,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-07,maharashtra_oil_drhp.pdf,number,What were the total borrowings as of March 31 2026?,True,1,True,True,0,,473;400;468;474,473,17.3,"Total borrowings as of March 31 2026 were ₹2,853.88 million. (page 473)",,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-08,maharashtra_oil_drhp.pdf,number,How much of the net proceeds will fund working capital requirements?,True,1,True,True,0,,57;50;143;171,57,24.4,"₹1,250.00 million of the net proceeds will be used to fund working‑capital requirements. (page 57)",,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-09,maharashtra_oil_drhp.pdf,number,What percentage of total expenses did the cost of materials consumed represent in Fiscal 2026?,True,1,True,True,0,,31;439;49;464,31,19.5,The cost of materials consumed represented **77.11 %** of total expenses in Fiscal 2026. (page 31),,,
+2026-12-20 23:45,upgrade1-baseline,groq/openai/gpt-oss-20b,5,mo-10,maharashtra_oil_drhp.pdf,not_found,What will be the company's market capitalisation after listing?,,,True,,0,,73;74;1;497,,23.1,Not found in the document.,,,
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,nlc-01,nlc_dhrp.pdf,text,What are the objects of the offer?,True,2,True,True,0,,117;110;12,110,5.9,"**Objects of the Offer**
+
+1. Repayment/pre‑payment, in full or in part, of certain outstanding borrowings availed by the Company.  
+2. General corporate purposes.  
+
+(These are the primary objects listed for the utilisation of the Net Proceeds of the Fresh Issue.) (page 110)",,,3342
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,nlc-02,nlc_dhrp.pdf,number,What is the size of the fresh issue?,True,1,True,True,0,,12;465;11;496,12,1.7,"The fresh issue aggregates up to ₹ 33,000.00 million. (page 12)",,,3365
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,nlc-03,nlc_dhrp.pdf,text,Who are the promoters of the company?,True,1,True,True,0,,261;449;6;237,261,2.3,"The promoters of the company are:
+
+- The President of India acting through the Ministry of Coal, Government of India  
+- NLCIL (NLC India Limited)  
+
+(These are identified as the promoters in the “Our Promoters and Promoter Group” section.) (page 261)",,,3697
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,nlc-04,nlc_dhrp.pdf,number,What is the face value of each equity share?,True,1,True,True,0,,97;108;12,97,39.7,The face value of each equity share is ₹ 10. (page 97),,,4450
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,nlc-05,nlc_dhrp.pdf,text,Who are the book running lead managers to the offer?,True,1,True,True,0,,9;130;93;462;305,9,20.4,"Book‑running lead managers (BRLMs) for the offer are:
+
+- SBI Capital Markets Limited  
+- HDFC Bank Limited  
+- IDBI Capital Markets & Securities Limited  
+- IIFL Capital Services Limited  
+
+(§ Book‑Running Lead Managers, page 9)",,,3513
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,nlc-06,nlc_dhrp.pdf,text,Who is the registrar to the offer?,True,2,False,False,0,KFin Technologies,462;14;480;495,,20.7,Not found in the document.,,,2702
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,nlc-07,nlc_dhrp.pdf,number,How many equity shares are offered in the offer for sale and by whom?,True,1,True,True,0,,12;449;472,12;449,16.2,"- **Number of shares offered in the Offer for Sale:** 100,000,000 Equity Shares (face value ₹10 each) (page 12).  
+- **Entity offering the shares:** NLC India Limited, the Promoter Selling Shareholder (page 12, page 449).",,,4539
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,nlc-08,nlc_dhrp.pdf,number,What was the revenue from operations in the latest financial year?,True,1,True,True,0,,387;386;409,409,15.0,"Revenue from operations in the latest financial year (Fiscal 2026) was ₹1,726.41 million. (page 409)",,,2691
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,nlc-09,nlc_dhrp.pdf,number,How much of the net proceeds will be used to repay borrowings?,True,1,True,True,0,,110;38;54;112,110,19.0,"₹ 24,750.00 million (page 110).",,,3581
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,nlc-10,nlc_dhrp.pdf,not_found,What is the grey market premium of this IPO?,,,True,,0,,461;472;458;11;12,,19.2,Not found in the document.,,,2748
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,sg-01,sunil_gold_drhp.pdf,text,What are the objects of the offer?,True,1,True,True,0,,132;419;143,132,15.5,"**Objects of the Offer**
+
+1. Funding of the working‑capital requirements of the Company.  
+2. General corporate purposes.  
+
+In addition, the Company expects to benefit from the listing of its Equity Shares on the Stock Exchanges, which will enhance its visibility and brand name among existing and potential customers and create a public market for the shares in India. (page 132)",,,3792
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,sg-02,sunil_gold_drhp.pdf,text,Who are the promoters of the company?,True,5,True,True,0,,295;428;297;294;8,8,31.3,"The promoters of the company are:
+
+- Prem Mohanlal Jain  
+- Shrenik Mohanlal Jain  
+- Anil Mohanlal Jain (§ “Promoter(s)” definition) (page 8)",,,4367
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,sg-03,sunil_gold_drhp.pdf,text,Who manufactures the company's jewellery and why is that a risk?,True,1,True,True,0,,35;211;51;55;256,35,16.0,"- **Manufacturer:** The company’s jewellery is produced by **Karigars** (skilled artisans) who work mainly from the Mumbai jewellery‑manufacturing cluster. (page 35)  
+- **Risk:** The business is highly dependent on attracting and retaining these Karigars. Any shortage, unwillingness to work on acceptable terms, or inability to replace them on short notice can cause production delays, higher costs, and operational disruptions. (page 35)",,,3125
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,sg-04,sunil_gold_drhp.pdf,text,What is the risk related to the unsecured loans from the Promoters?,True,1,True,True,0,,49;74,49,12.4,"**Risk related to the unsecured loans from the Promoters**
+
+- The loans are repayable on demand, so a recall could severely impact the company’s liquidity, operations, financial condition and cash flows.  
+- If the company cannot refinance or repay the loans in time, it may need to use internal cash, divert funds earmarked for operations, or seek alternative financing, potentially increasing finance costs, leverage and restrictive covenants.  
+- The availability of these loans depends on the Promoters’ financial position and strategic priorities; any adverse change could affect the continued availability of the funding.  
+
+( page 49 )",,,3200
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,sg-05,sunil_gold_drhp.pdf,number,What was the revenue from operations in Fiscal 2026?,True,1,True,True,0,,239;37;400;228,239,23.1,"Revenue from operations in Fiscal 2026 was ₹13,419.49 million. (page 239)",,,4116
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,sg-06,sunil_gold_drhp.pdf,number,What was the profit after tax in Fiscal 2026?,True,1,True,True,0,,401;233;54;396,401,16.5,Profit after tax in Fiscal 2026 was ₹ 934.22 million (page 401).,,,3522
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,sg-07,sunil_gold_drhp.pdf,number,What were the total outstanding borrowings as of August 20 2026?,True,1,True,True,0,,373;47;274;306;336,373,21.4,"Total outstanding borrowings as of August 20 2026 were ₹1,892.46 million. (page 373)",,,3608
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,sg-08,sunil_gold_drhp.pdf,number,How much of the net proceeds will fund working capital requirements?,True,1,True,True,0,,37;137;134;241;240,37,9.9,"₹2,200.00 million of the Net Proceeds will be used to fund working‑capital requirements. (page 37)",,,2570
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,sg-09,sunil_gold_drhp.pdf,number,What share of revenue from operations came from the top 10 customers in Fiscal 2026?,True,1,True,True,0,,33;251;32,32,24.8,74.37% of revenue from operations came from the top 10 customers in Fiscal 2026 (page 32).,,,4187
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,sg-10,sunil_gold_drhp.pdf,not_found,What was the company's revenue from operations in Fiscal 2015?,,,True,,0,,239;37;402;400,,24.5,Not found in the document.,,,3255
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-01,maharashtra_oil_drhp.pdf,text,What are the objects of the offer?,True,1,True,True,0,,143;177;500,143,14.7,"**Objects of the Offer**
+
+1. Financing the modernisation/upgradation of the Nandurbar Manufacturing Facility of the Company. (page 143)  
+2. Financing capital‑expenditure requirements at the Dhule Manufacturing Facility, including:  
+   * Capacity enhancement and upgradation of the refinery. (page 143)  
+   * Setting up a packaging unit. (page 143)  
+3. Financing the modernisation/upgradation of the Gangakhed Manufacturing Facility of the Company. (page 143)  
+4. Funding the working‑capital requirements of the Company. (page 143)  
+5. General corporate purposes. (page 143)",,,4548
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-02,maharashtra_oil_drhp.pdf,text,Who are the promoters of the company?,False,,False,False,0,Basantlal Shankarlal Agrawal;Kasim Abdul Samad Balesaria,71;358;357;486;7,7,25.2,"The promoters of the company are:
+
+- Agrawal Basantlal Shankarlal (HUF)  
+- Ashok Shankarlal Agrawal (HUF)  
+- Yusuf Ahmedbhai Dhumadia  
+- Iliyas Ibrahim Balesaria  
+
+(Names as disclosed in the “Promoter Group” definition on page 7)",,,3986
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-03,maharashtra_oil_drhp.pdf,text,What is the company's primary raw material and where is it sourced from?,True,2,False,False,0,soyabean|soybean,303;30;31;304,303,23.1,"- **Primary raw material:** Soya bean seeds.  
+- **Source:** Directly from farmers (or through traders/agents or auction centres – mandis) in Maharashtra, Madhya Pradesh and Gujarat, with occasional imports of non‑GMO soya bean seed from Africa. (page 303)",,,3925
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-04,maharashtra_oil_drhp.pdf,text,How can weather conditions affect the company's business?,True,1,True,True,0,,47;52;62;79,47;52,16.2,"**Weather conditions can affect the company’s business in the following ways:**
+
+- **Impact on raw‑material supply** – Unfavourable weather (heavy rainfall, drought, extreme events) can reduce soybean seed yield, leading to shortages of the primary raw material. (page 47)  
+- **Price volatility** – Adverse weather can cause commodity‑price swings, affecting the cost of raw materials and the decisions of growers on crop types and quantities. (page 47)  
+- **Demand fluctuations** – Seasonal weather patterns (monsoon performance, festivals, agricultural cycles) influence consumer demand for the company’s products, causing revenue and profitability to vary. (page 52)  
+- **Operational disruptions** – Weather‑related issues can delay production schedules, increase costs, and reduce capacity utilisation. (page 52)",,,4650
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-05,maharashtra_oil_drhp.pdf,number,What was the revenue from operations in Fiscal 2026?,True,2,True,True,0,,96;464;91;50;44,464,18.2,"₹ 22,115.37 million (page 464)",,,3038
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-06,maharashtra_oil_drhp.pdf,number,What was the profit after tax in Fiscal 2026?,True,1,True,True,0,,465;22;462;86,86,22.8,Profit after tax in Fiscal 2026 was ₹ 862.22 million. (page 86),,,4065
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-07,maharashtra_oil_drhp.pdf,number,What were the total borrowings as of March 31 2026?,True,1,True,True,0,,473;400;468,473,15.7,"Total borrowings as of March 31, 2026 were ₹ 2,853.88 million. (page 473)",,not run,2455
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-08,maharashtra_oil_drhp.pdf,number,How much of the net proceeds will fund working capital requirements?,True,1,True,True,0,,57;50;143;171,143,25.6,"₹1,250.00 million of the net proceeds will be allocated to fund working‑capital requirements. (page 143)",,not run,3256
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-09,maharashtra_oil_drhp.pdf,number,What percentage of total expenses did the cost of materials consumed represent in Fiscal 2026?,True,1,False,False,0,77.11,31;439;463;34,463,22.2,The cost of materials consumed represented **73.06 %** of total expenses in Fiscal 2026. (page 463),,not run,3207
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-10,maharashtra_oil_drhp.pdf,not_found,What will be the company's market capitalisation after listing?,,,True,,0,,73;473;74;1,,19.3,Not found in the document.,,,2500
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,nlc-11,nlc_dhrp.pdf,table,What were the proforma finance costs in Fiscal 2024?,True,1,True,True,0,,419;410;386,386,15.9,"Proforma finance costs for Fiscal 2024 were ₹1,860.42 million. (page 386)",,not run,2471
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,nlc-12,nlc_dhrp.pdf,table,What was the proforma Net Debt/EBITDA ratio in Fiscal 2025?,True,4,True,True,0,,204;193;21;42;7,42,28.0,Proforma Net Debt/EBITDA ratio in Fiscal 2025: 1.99 (5) (page 42).,,not run,3372
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,nlc-13,nlc_dhrp.pdf,table,What was the proforma depreciation and amortisation expense in Fiscal 2025?,True,2,True,True,0,,409;418;386;408,418,15.5,"Proforma depreciation and amortisation expense for Fiscal 2025 was ₹2,453.37 million. (page 418)",,not run,2299
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,sg-11,sunil_gold_drhp.pdf,table,What were the finance costs in Fiscal 2025?,True,1,True,True,0,,400;404;48;399;402,400,17.9,Finance costs in Fiscal 2025 were ₹ 75.06 million (page 400).,,not run,2492
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,sg-12,sunil_gold_drhp.pdf,table,What was the cost of material consumed in Fiscal 2024?,True,1,True,True,0,,402;394;400;254,402,20.1,"₹ 2,925.70 million (page 402)",,not run,2750
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,sg-13,sunil_gold_drhp.pdf,table,What was the total tax expense in Fiscal 2026?,True,1,True,True,0,,401;400;340;398;255,401,16.8,Total tax expense in Fiscal 2026 was ₹332.58 million. (page 401),,not run,2636
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-11,maharashtra_oil_drhp.pdf,table,What was the revenue from export sales in Fiscal 2025?,True,1,True,True,0,,56;464;182,56,18.4,"Revenue from export sales in Fiscal 2025 was ₹ 2,351.83 million. (page 56)",,not run,2601
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-12,maharashtra_oil_drhp.pdf,table,What was the return on capital employed in Fiscal 2024?,True,1,True,True,0,,258;445;22;468;446,446,17.5,Return on Capital Employed in Fiscal 2024 was 8.07 % (page 446).,,not run,2420
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-13,maharashtra_oil_drhp.pdf,table,What was the EBITDA margin in Fiscal 2025?,True,1,True,True,0,,444;258,444,18.6,EBITDA margin in Fiscal 2025 was 6.67 % (page 444).,,not run,2562
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-14,maharashtra_oil_drhp.pdf,table,What was the net asset value per equity share in Fiscal 2026?,True,1,True,True,0,,446;179;180;363,446,19.6,The net asset value per equity share in Fiscal 2026 was ₹20.68. (page 446),,not run,2742
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,nlc-14,nlc_dhrp.pdf,image,What is the weighted average tariff for FDRE round-the-clock (RTC) tenders?,True,1,True,True,0,,177;174;161;380,177,18.3,The weighted average tariff for FDRE round‑the‑clock (RTC) tenders is **INR 4.21 per unit** (page 177).,,not run,2873
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,nlc-15,nlc_dhrp.pdf,image,What factors restrain power demand in India?,True,1,True,True,0,,149;152;148,149,13.2,"**Factors that restrain power demand in India**
+
+- Energy efficiency  
+- Transmission & distribution loss reduction  
+- Off‑grid renewable generation  
+- Reduced electricity intensity  
+
+(These are listed as the “Restraints” in the Drivers & Restraints diagram on page 149.)",,not run,2214
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,nlc-16,nlc_dhrp.pdf,image,Which project types come under complex (RE + storage) renewable tenders?,True,2,True,True,0,,176;174;160;161,174,18.5,"- Firm & dispatchable RE (FDRE)  
+- Round the Clock (RTC)  
+- Peak power supply (PPS) (Complex (RE + storage) tenders) (page 174)",,not run,2245
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-15,maharashtra_oil_drhp.pdf,image,What was the per capita GNDI of India in FY25?,True,1,True,True,0,,205;201;256;124,205,19.6,"Per Capita GNDI in FY25 was Rs 230,474 (₹230,474). ( page 205 )",,not run,2832
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-16,maharashtra_oil_drhp.pdf,image,What was the size of the organic TVP market in FY24?,True,1,True,True,0,,234;214;232,234,12.5,"The organic TVP market size in FY24 was **Rs 6,290 million** (≈ Rs 6.29 billion). (page 234)",6.29,not run,1996
+2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-17,maharashtra_oil_drhp.pdf,image,What was India's real GDP in FY24?,True,3,True,True,0,,199;127;198;518,198,19.3,India’s real GDP in FY24 was Rs 280.01 trillion (page 198).,,not run,2662
