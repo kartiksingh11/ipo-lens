@@ -13,6 +13,8 @@ log = logging.getLogger(__name__)
 
 # Matches "(page 6)", "pages 6 and 261", "page 6, 12".
 CITATION = re.compile(r"\bpages?\s+(\d+(?:\s*(?:,|and|&|-|–)\s*(?:pages?\s+)?\d+)*)", re.I)
+# gpt-oss sometimes writes "【174】" or "【174†L1-L5】" instead of "(page 174)".
+BRACKET_CITATION = re.compile(r"【\s*(?:pages?\s*)?(\d+(?:\s*[,;]\s*\d+)*)[^】]*】", re.I)
 NUMBER = re.compile(r"\d+(?:,\d+)*(?:\.\d+)?")
 LIST_MARKER = re.compile(r"^\s*\d+[.)]\s", re.M)
 
@@ -24,7 +26,8 @@ Reply as JSON: {"unsupported": ["statement", ...]}. Use an empty list if everyth
 
 def cited_pages(answer: str) -> list[int]:
     """Return every page number cited in the answer."""
-    return sorted({int(n) for group in CITATION.findall(answer) for n in re.findall(r"\d+", group)})
+    groups = CITATION.findall(answer) + BRACKET_CITATION.findall(answer)
+    return sorted({int(n) for group in groups for n in re.findall(r"\d+", group)})
 
 
 def numbers_in(text: str) -> set[str]:
@@ -34,7 +37,7 @@ def numbers_in(text: str) -> set[str]:
 
 def unsupported_numbers(answer: str, source: str) -> list[str]:
     """Return figures in the answer that do not appear in the source."""
-    plain = LIST_MARKER.sub("", CITATION.sub("", answer))
+    plain = LIST_MARKER.sub("", CITATION.sub("", BRACKET_CITATION.sub("", answer)))
     return sorted(numbers_in(plain) - numbers_in(source))
 
 
