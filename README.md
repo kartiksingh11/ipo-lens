@@ -1,9 +1,16 @@
 # IPO Lens
 
-Ask questions about an Indian IPO offer document (DRHP) and get answers **with page citations**, grounded only in the document.
+**Ask a 500-page IPO prospectus a question, and see the page that proves the answer.**
 
-> **Q:** What are the objects of the offer?
-> **A:** 1. Repayment/pre-payment of certain outstanding borrowings (page 110) 2. General corporate purposes (page 110)
+IPO Lens is an end-to-end Retrieval-Augmented Generation (RAG) app for Indian IPO prospectuses (DRHPs). It reads text, tables
+and charts, answers only from the document, checks its own citations, and refuses when the answer is not there.
+
+![An answer read from a chart, with its checks and the cited PDF page](docs/images/answer.jpg)
+
+- **98%** of answerable questions retrieved the right page, and **93%** of answers were correct (46 hand-labelled questions, 3 DRHPs).
+- **Hybrid search:** on one DRHP, embeddings alone found the right page for 12 of 15 questions, BM25 alone for 13, and both combined for 15.
+- **Every answer is checked:** were the cited pages retrieved, are the figures in the source, are the claims supported?
+- **Runs for free:** embeddings and search run locally, answers use the Groq free tier, and everything starts with one Docker command.
 
 ## Results
 
@@ -48,7 +55,7 @@ question ─► retrieve.py   rewrite query ─► dense + BM25 ─► Reciproca
                  │
         checks.py▼  cited pages retrieved?  figures in the source?  claims supported?
                  │
-       app.py (Streamlit UI)  ·  api.py (FastAPI)
+       app.py (Streamlit UI, with the cited page from viewer.py)  ·  api.py (FastAPI)
 ```
 
 | File | Job |
@@ -63,6 +70,7 @@ question ─► retrieve.py   rewrite query ─► dense + BM25 ─► Reciproca
 | `checks.py` | Citation, figure and claim checks |
 | `analysis.py` | IPO overview, financial trends and red flags, each checked against its page |
 | `report.py` | PDF report |
+| `viewer.py` | Cited PDF page as an image, with matching words highlighted |
 | `app.py`, `api.py` | Streamlit UI and REST API |
 | `eval.py` | Scores search and answers against `eval/questions.csv` |
 
@@ -112,8 +120,8 @@ Each question is logged to `data/logs/requests.jsonl` with its timings, token us
 - **Known failures:** the NLC registrar (the right page is read, but the model says "Not found"), the Maharashtra Oil
   promoters (confused with the promoter group), and one percentage of expenses (it quotes the percentage of revenue).
 - **Charts:** the vision model can put a value under the wrong year. The UI asks users to verify chart-based answers.
-- **IPO analysis:** not evaluated yet. The current version passes its unit tests but has not completed a real run; the
-  first version was checked by hand on one DRHP and then corrected (see docs/decisions.md). One run uses about 28,000 tokens.
+- **IPO analysis:** not scored by the evaluation. A full run on the NLC DRHP was checked by hand: two statements used a real figure
+  with the wrong meaning, and only one of those errors is now caught automatically. One run uses about 33,000 tokens.
 - **Checks:** figures are checked for presence in the source, not for the right row or meaning. The claim check has not
   caught a real error so far; it passed one wrong answer.
 - **Groq free tier:** 100 requests a day each for the claim check and vision models, and 8,000 tokens a minute.

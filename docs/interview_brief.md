@@ -1,32 +1,46 @@
-# IPO Lens: Interview Brief
+# IPO Lens: Interview Guide
 
 ## 1. The 30-second pitch
 
-> "IPO Lens answers questions about Indian IPO prospectuses (DRHPs), which are 500+ page legal documents, with **a page citation on every fact**. It uses hybrid retrieval (BM25 + embeddings, merged with Reciprocal Rank Fusion) and a strict grounding prompt, and the code checks that every cited page was actually retrieved. On a hand-labelled evaluation set it found the right page 9/9 times, answered 9/10 correctly and produced **zero hallucinated citations**. Most of what I learned came from things that broke, and I found each one by testing, not by guessing."
+> "An IPO prospectus is a 500-page legal document. IPO Lens lets you ask it a question and shows the exact page that proves the answer. It's a RAG application: it searches by meaning and by exact words, merges the two rankings, and the model may answer only from what was found. Code then checks the citations and figures, and it refuses when the answer isn't there. On 46 questions I labelled by hand across three prospectuses, it found the right page 98% of the time and answered 93% correctly."
 
-## 2. Architecture (one breath)
+## 2. The 3-minute demo
 
-```
-PDF → pages (PyMuPDF) → 800-char chunks, 150 overlap, never cross a page → SQLite
-    → nomic-embed-text vectors (local Ollama) + FTS5 keyword index
-Question → dense (numpy cosine) + BM25 → RRF → top 5 → add neighbouring chunks
-    → strict prompt → LLM (Groq gpt-oss-20b, temp 0) → code checks the citations → Streamlit UI
-```
+Open the app 1 minute early: the first load reads the search index (about 20 seconds in Docker). Use `nlc_dhrp.pdf`.
 
-**Stack:** 5 Python files, 4 libraries (pymupdf, ollama, numpy, streamlit), SQLite, free tools only.
+| Step | Do | Say |
+|---|---|---|
+| 1 | Click the **Table** example | "The answer is 1.99. Here are three automatic checks, and this is the actual page with the row highlighted." |
+| 2 | Click **Clear chat**, then the **Chart** example | "This number exists only inside a picture. A vision model described the chart when the PDF was indexed." |
+| 3 | Click **Clear chat**, then **Not in the document** | "Grey market premium is never in a prospectus. It refuses instead of guessing." |
+| 4 | Open **How it works** and scroll to the search comparison | "Meaning search misses this page, keyword search puts it fifth, and the combination puts it second. That's why I use both." |
 
-## 3. What we built, and why
+Each question uses about 4,000 Groq tokens (the free limit is 200,000 a day). Step 4 uses none, so it still works if Groq is down.
+Do not run **IPO analysis** live: it takes minutes and about 33,000 tokens. The saved NLC result opens at once.
 
-| Step | Choice | Why | Alternative I rejected |
-|---|---|---|---|
-| Ingest | PyMuPDF, page by page | Fast; the page number is saved from the start, so citations come from the data | pdfplumber (slow), LlamaParse (paid) |
-| Chunk | 800 characters / 150 overlap, never cross a page | One topic per chunk with enough context; every chunk has exactly **one** page to cite | Bigger chunks blur the embedding; cross-page chunks make the citation ambiguous |
-| Embed | nomic-embed-text, normalized float32 in SQLite | Free and local; cosine becomes a dot product; 10 MB in total | OpenAI embeddings (paid), sentence-transformers (needs PyTorch) |
-| Search | numpy brute force, **no vector DB** | 3.4k vectors take under 5 ms and the results are exact; the slow part is embedding the question | FAISS/Chroma/Qdrant: worth it past about 1M vectors or when filtering at scale |
-| Hybrid | FTS5 BM25 + RRF (k=60) | Covers dense search's blind spot for exact terms; RRF needs no score calibration | Weighted score sum (fragile), reranker (heavy) |
-| Generate | Strict prompt + "Not found" + temp 0 + code-checked citations | Several layers of defence against hallucination | Trusting the prompt alone |
-| UI | 74-line Streamlit app | Shows the answer, the cited pages and the exact passages the model read | FastAPI + React (two codebases) |
-| Eval | Hand-labelled set, retrieval and answers scored separately | Shows *where* a failure happens; every run is logged | LLM-as-judge (costs tokens, varies between runs) |
+## 3. Each resume line, explained
+
+**"End-to-end RAG with page-level citations, extracting text, tables and charts"**
+- *What:* `ingest.py` reads each page. Tables become clean markdown, and a vision model describes charts.
+- *Why:* chunks never cross a page, so every chunk has exactly one page to cite.
+- *Alternative:* plain text extraction. It scored 8/10 on table questions; table extraction scored 10/10.
+
+**"Hybrid search with Reciprocal Rank Fusion, section-aware chunking and context expansion"**
+- *What:* embeddings find meaning, BM25 finds exact words, and RRF merges them by rank.
+- *Why:* each one misses pages that the other finds. On 15 NLC questions: embeddings 12, BM25 13, combined 15.
+- *Section-aware:* each chunk stores its section, such as Risk Factors, and the section is searchable and shown to the model.
+- *Context expansion:* search on small chunks, then give the model the neighbouring text too, so a heading stays with its list.
+- *Alternative:* a reranker. I tested it: 5 seconds slower and no extra pages found, so it is off.
+
+**"Reduced hallucination risk: prompt, refusal, automated checks"**
+- *What:* the prompt asks; the code checks. Cited pages must have been retrieved, figures must be in the source, and a second model reviews the claims.
+- *Why:* a prompt alone is a request, not a guarantee.
+- *Limit:* the checks confirm that a figure is on the page, not that it is the right row.
+
+**"93% on a 46-question evaluation set; Docker; Pytest"**
+- *What:* `eval.py` scores search and answers separately, per question type.
+- *Be precise:* the logged run scored 42/46. One more answer was correct but said "soya bean", which the labels did not accept, so 43/46.
+- *Docker:* one image, two services (API and UI). The database stays on a mounted folder and the API key is passed in at run time.
 
 ## 4. What went wrong and how testing caught it ⭐ (the core of the interview)
 
@@ -91,64 +105,86 @@ Format: **symptom → how I found it → root cause → fix → evidence.**
 - **Ollama's `num_ctx`:** a prompt longer than the context window is cut off without warning, so I set it explicitly.
 - **Embedding is resumable:** it commits per batch, so the 11-minute job survives an interruption.
 
+### Found while finishing the project
+
+**11. The analysis failed with an empty JSON error**
+- **Root cause:** the model used 2,046 of its 2,048 output tokens on hidden reasoning, so no answer was left. I found it by reading one raw response.
+- **Fix:** a higher output limit that still fits the rate limit. I also tested less reasoning: it was cheaper but confused a half-year with a full year, so I rejected it.
+
+**12. A correct citation was not recognised**
+- The model sometimes writes `【174】` instead of `(page 174)`. The parser now reads both, with a test.
+
+**13. Every click took 4 seconds in Docker**
+- **Root cause:** two small checks read the whole 70 MB database, which is slow through Docker's shared folder on Windows.
+- **Fix:** two partial indexes. The queries went from about 4 s to 0.02 s. The search index now loads once, when the app opens.
+
+
 ## 5. How the results improved
 
-| Stage | "Objects of the issue" | Citations | Eval |
-|---|---|---|---|
-| Dense only | ❌ Not found (p.110 not retrieved) | Correct, but only page-level | none |
-| + Hybrid BM25 + RRF | ⚠️ Right page, wrong chunk | — | none |
-| + Small-to-big expansion | ✅ Correct | ⚠️ Printed page cited once | none |
-| + Header/prompt fix | ✅ | ✅ 0 invalid | — |
-| **Final** | ✅ | ✅ | **Retrieval 9/9 · Answers 9/10 · 0 hallucinated citations** |
+| Question type | v1 (text only) | v2 (text, tables, charts) |
+|---|---|---|
+| Text | 9/12 | 10/12 |
+| Number | 15/15 | 14/15 |
+| Table | 8/10 | 10/10 |
+| Chart | not measured | 6/6 |
+| Not in the document | 3/3 | 3/3 |
+
+One number question got worse (it quotes a share of revenue instead of a share of expenses). Say so if asked.
 
 ## 6. Limitations (say them before you're asked)
-1. **Tables are flattened** to text, so financial statements lose their row and column structure.
-2. **Citations are checked per page**, not per claim: the code doesn't verify that the page actually *says* the fact.
-3. **When a figure has two bases** (Restated vs Proforma), the answer may give only one.
-4. **The eval is small:** 10 questions, ±1 run-to-run variation. It's a smoke test, not a benchmark.
-5. **The free tier:** about 3 questions a minute, and the chunks are sent to a cloud API.
-6. **Indexing is slow:** about 11 minutes per 500-page DRHP on a laptop (a one-time cost).
-7. **No chat memory**, and the app is single-user.
+1. **Small evaluation:** 46 questions, so one question moves the score by about 2 points. I wrote the labels myself.
+2. **Three known wrong answers:** the NLC registrar (right page found, model still refuses), the Maharashtra Oil promoters, and one percentage.
+3. **Checks are about presence, not meaning:** a real figure with the wrong label can pass.
+4. **Charts:** the vision model can misplace a value, so the app asks users to verify. 47 chart pages in the other two DRHPs are not processed yet.
+5. **IPO analysis is experimental:** in a hand check of one report, two statements used a real figure with the wrong meaning.
+6. **Free tier:** about 2 questions a minute, and the retrieved passages go to a cloud API.
+7. **No chat memory**, and the app is built for one user.
 
-## 7. What I'd do next, measured with `eval.py`
-1. 50+ questions, each run 3 times, reporting the mean.
-2. Table-aware extraction (`find_tables`) for the financial pages.
-3. Prompt rule: "if a figure is reported on more than one basis, give all of them".
-4. A cross-encoder reranker on the top 20; per-claim citation checks (an NLI model or LLM verification).
-5. At scale: pgvector or Qdrant with metadata filters (company, section, year).
+## 7. What I'd do next
+1. Test a larger answer model on the three known failures: the right page was found in most of them, so a bigger model is the likely fix.
+2. Grow the evaluation to 100+ questions, labelled by a second person.
+3. Check every claim against its row and period, not just its page.
+4. At scale: PostgreSQL with pgvector, a job queue for indexing, and user accounts.
 
 ## 8. Likely questions, with short answers
 
 **Q: How do you prevent hallucination?**
-Retrieval first; answer only from the context; an exact "Not found" answer; temperature 0; and a **code check** that every cited page was retrieved. The prompt *asks*; the code *checks*.
-
-**Q: Why no vector database?**
-3.4k vectors take 10 MB, and brute-force search is exact in under 5 ms. A vector DB would speed up the part that's already fast. I'd switch past about 1M vectors or when I need filtering.
+I reduce it, in layers: retrieve first, answer only from the context, allow "Not found", then check citations and figures in code. I don't claim it's zero.
 
 **Q: Why hybrid search?**
-Embeddings capture meaning but blur exact terms. BM25 rewards rare, exact words. I measured dense search missing a key section, and hybrid fixed it. RRF uses only ranks, so the two scores don't need calibrating against each other.
+Embeddings understand meaning but blur exact terms. BM25 rewards exact words but misses synonyms. I measured each alone: 12 and 13 out of 15, against 15 combined.
+
+**Q: What is Reciprocal Rank Fusion?**
+Each list gives a chunk 1 / (60 + its rank), and I add them up. It uses only ranks, so the two kinds of score never need to be compared.
+
+**Q: Why no vector database?**
+About 10,000 vectors fit in memory, and an exact search takes milliseconds. SQLite holds the text, vectors and keyword index in one file. I'd move to pgvector for many users or millions of chunks.
+
+**Q: Why not LangChain?**
+The pipeline is small, and writing it myself means I can explain and debug every step.
+
+**Q: Why not put the whole PDF in the prompt?**
+It is about 2.2 million characters, far beyond the free tier. Retrieval is cheaper, faster, and tells me which page to cite.
 
 **Q: How did you choose the chunk size?**
-800 characters is about one paragraph: big enough to keep a fact with its label, small enough to stay on one topic. Chunks never cross a page, so citations stay exact. It's a starting point to tune with the eval, not a fixed truth.
+800 characters is about one paragraph: big enough to keep a fact with its label, small enough to stay on one topic. It is a sensible starting point; I have not tuned it.
 
 **Q: How do you know it works?**
-A hand-labelled eval that scores retrieval and answers separately, logged per run. I also checked every failure against the source, which caught 3 labelling errors of mine.
+Hand-labelled questions, scored by type, with search and answers measured separately. I checked every failure against the PDF, and some were mistakes in my labels.
 
 **Q: What was the hardest bug?**
-Right page, wrong chunk. Retrieval *looked* successful, but the heading and its list were split across chunks. Small-to-big expansion fixed it without making the chunks larger.
+Right page, wrong chunk: a heading and its list were split into two chunks. Searching small chunks but sending the neighbours fixed it.
 
-**Q: Why the cloud LLM if the goal was local?**
-The hardware couldn't run it: 5.9 GB of RAM. I kept embeddings and search local, made the LLM swappable, and kept Ollama as a fallback. DRHPs are public, so sending chunks out is acceptable here.
+**Q: Why a cloud model?**
+My laptop has 6 GB of RAM. Embeddings and search stay local, and the model is behind one file, so it can be swapped.
 
 ## 9. Numbers to remember
 
 | | |
 |---|---|
-| Document | 521 pages, 2.2M characters |
-| Chunks | 3,353 (800 chars / 150 overlap) |
-| Vectors | 768 dimensions, float32, ~10 MB |
-| Search | under 5 ms numpy, ~200–600 ms including embedding the question |
-| Indexing | ~11 min (once per document) |
-| Answer | ~2 s (Groq) |
-| Eval | retrieval 9/9 · answers 9/10 · 0 invalid citations |
-| Code | 5 Python files, 4 libraries |
+| Documents | 3 DRHPs, 1,609 pages |
+| Chunks | 10,239 (text, tables and charts) |
+| Evaluation | right page 42/43 (98%), answers 43/46 (93%) |
+| Hybrid search on NLC | embeddings 12/15, BM25 13/15, combined 15/15 |
+| Answer time | about 3 s once the index is loaded |
+| Tests | 36 unit tests |

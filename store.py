@@ -30,7 +30,7 @@ SYNONYMS = {"issue": "offer", "ipo": "offer", "promoters": "promoter"}
 
 def embed(texts: list[str]) -> np.ndarray:
     """Return unit-length float32 vectors, so a dot product gives cosine similarity."""
-    vecs = np.array(ollama.embed(model=EMBED_MODEL, input=texts)["embeddings"], dtype=np.float32)
+    vecs = np.array(ollama.embed(model=EMBED_MODEL, input=texts, keep_alive="30m")["embeddings"], dtype=np.float32)
     return vecs / np.linalg.norm(vecs, axis=1, keepdims=True)
 
 

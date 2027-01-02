@@ -33,10 +33,14 @@ def groq_client() -> Groq:
     return Groq(api_key=GROQ_API_KEY, max_retries=6, timeout=60)
 
 
-def chat(messages: list[dict], model: str = ANSWER_MODEL, json_mode: bool = False) -> Reply:
-    """Send chat messages and return the reply. json_mode forces a valid JSON reply."""
+def chat(messages: list[dict], model: str = ANSWER_MODEL, json_mode: bool = False,
+         max_tokens: int | None = None) -> Reply:
+    """Send chat messages and return the reply. json_mode forces a valid JSON reply.
+    max_tokens limits the output, including hidden reasoning (None = Groq's default)."""
     if GROQ_API_KEY:
         extra = {"response_format": {"type": "json_object"}} if json_mode else {}
+        if max_tokens:
+            extra["max_completion_tokens"] = max_tokens
         r = groq_client().chat.completions.create(
             model=model, messages=messages, temperature=0, **extra)
         return Reply((r.choices[0].message.content or "").strip(), r.usage.total_tokens)

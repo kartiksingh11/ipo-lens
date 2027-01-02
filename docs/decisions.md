@@ -403,3 +403,73 @@ Ground truth was taken directly from the PDF text (SQL lookups on the `pages` ta
 
 **Interview version:**
 > "I score search and answers separately. Search costs nothing to test because embeddings run locally, so I only spend API calls on the answer step. On one DRHP, search found the right page every time and 15 of 16 answers were correct. The run also showed my citation check missing a second citation format the model sometimes uses, so I fixed the parser and added a test."
+
+---
+
+## Upgrade 3b: making the IPO analysis finish (NLC, 2 Jan 2027)
+
+**Concept:** `gpt-oss-20b` is a reasoning model. It thinks in hidden text first, and that text counts as output. It is like an exam with a fixed number of pages where the rough work uses the same pages as the answer.
+
+**Problem:** the analysis stopped with `json_validate_failed` and an empty `failed_generation`. One raw reply showed why: it ended with `finish_reason: length`, with 2,046 of 2,048 tokens used for reasoning and no answer.
+
+**What we built**
+- **Output limit of 3,500 tokens** for analysis steps (`ANALYSIS_REPLY_TOKENS`). Prompt and reply together must stay under the free tier's 8,000 tokens a minute.
+- **A different second try:** without JSON mode, with the JSON read out of the text. Repeating the same request at temperature 0 was unlikely to help.
+- **Finished steps stay in memory**, so trying again after a failure does not pay for them twice.
+- **Loss check:** a statement that calls a figure a loss is dropped unless the source prints it in brackets or calls it a loss.
+- "Operating EBITDA" is now treated as EBITDA, so the margin is calculated.
+
+**Alternative rejected:** `reasoning_effort: low`. It cut reasoning from 1,861 to 223 tokens on the financials step, but reported the half-year to September 2026 as Fiscal 2026. The normal setting matched the PDF.
+
+| Run on NLC | Result |
+|---|---|
+| Before | Stopped with the JSON error |
+| Second try without JSON mode only | Stopped at step 7 of 8 |
+| With the 3,500-token limit too | Finished, 32,947 tokens; red flags still needed the second try |
+
+**Checked against the PDF:** the metrics, offer size, shareholding, customer share, arbitration and tax figures matched. Two statements were wrong, although their figures are on the cited page:
+
+| Wrong statement | Truth | Caught now? |
+|---|---|---|
+| "Loss of ₹1,516.08 million in fiscal 2026" (picked as the top concern) | Profit for the six months to September 2026 | Yes, by the loss check. The claim checker (`gpt-oss-120b`) also caught it |
+| "P/E of Juniper is 0.83" | 0.83 is the EPS; the P/E is 294.54 | No. The claim checker missed it too |
+
+Both were removed by hand from the saved NLC analysis, with one question based on the false loss.
+
+**What did not improve:** the figure check still cannot tell whether a figure has the right label or period. `eval.py` was not re-run: it does not cover the analysis, and the Q&A code path did not change. The analysis has still been checked on two DRHPs only, by hand.
+
+**Next:** run the claim checker on every analysis step. It found one of the two errors, and it uses a different model from the one that writes the answers.
+
+**Interview version:**
+> "My analysis step failed with an empty JSON error. Instead of just retrying, I looked at one raw response: the model had used its whole output budget on hidden reasoning. I raised the limit within the rate limit. I also tested lower reasoning effort, which was cheaper but mixed up a half-year with a full year, so I rejected it. Checking the output by hand then showed a profit reported as a loss, so I added a check for that."
+
+---
+
+## Upgrade 4: make the pipeline visible (2 Jan 2027)
+
+**Concept:** a citation is only useful if the reader can check it quickly. Showing the page beats naming it, as a photo of a receipt beats "I paid".
+
+**What we built**
+- **Proof:** `viewer.py` shows the cited PDF page with matching figures and phrases highlighted (four words in a row, so common words do not match).
+- **Checks:** every answer shows the three check results. A refusal is shown as a result, not as an error.
+- **How it works:** a page with the problem, the results, the steps, and a live comparison of both searches and their fusion. It makes no LLM call.
+- **Example questions** for text, number, table, chart and refusal.
+
+**Why hybrid search, measured** (right page in the top 5 chunks, 15 answerable NLC questions, no LLM):
+
+| Search | Right page | MRR |
+|---|---|---|
+| Embeddings only | 12/15 | 0.55 |
+| BM25 only | 13/15 | 0.70 |
+| **Combined (RRF)** | **15/15** | **0.82** |
+
+**Speed in Docker:** two checks read the whole database on every click, about 4 s each through the shared folder. Two partial indexes cut them to about 0.02 s. Vectors now load once when the app opens; before, the first question waited 19 s.
+
+**Alternative rejected:** a React front end. It would add a second codebase without making the answers better.
+
+**Evaluation:** NLC search is unchanged (15/15, MRR 0.82). Answers were not re-scored, because the prompt and the passages are the same. Three questions were asked in Docker (table, chart, refusal) and all were correct.
+
+**What did not improve:** accuracy. This upgrade changes what people can see, not what the model knows. Words inside charts cannot be highlighted.
+
+**Interview version:**
+> "Users shouldn't have to trust a page number, so the app shows the page itself with the evidence highlighted. I also measured each search method alone: embeddings found 12 of 15 pages, BM25 13, and together all 15."

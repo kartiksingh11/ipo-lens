@@ -1,11 +1,14 @@
 from contextlib import closing
 
 import fitz
+import httpx
 import pytest
+from groq import BadRequestError
 
 import analysis
 from analysis import Analysis, Financials, Flag, Flags, Metric, Point, Points, Summary, SummaryChoice
 from db import get_db
+from llm import Reply
 from report import save_report
 
 
@@ -55,6 +58,30 @@ def test_find_page():
     assert analysis.find_page("Profit of 934.22", 5, passages) == 6       # page is corrected
     assert analysis.find_page("Profit of 999.99", 6, passages) is None    # figure is not in the source
     assert analysis.find_page("No figures", 99, passages) is None         # page was not retrieved
+
+
+def test_profit_reported_as_a_loss_is_dropped():
+    passages = [{"page": 51, "text": "Restated profit/(loss) after tax 1,516.08 (25.65)"}]
+    points = [Point(text="A loss of ₹1,516.08 million", page=51), Point(text="A loss of ₹25.65 million", page=51)]
+    assert [p.text for p in analysis.keep_supported(points, lambda p: p.text, passages)] == ["A loss of ₹25.65 million"]
+
+
+def test_ask_json_retries_without_json_mode_and_keeps_the_reply(monkeypatch):
+    modes = []
+
+    def chat(messages, json_mode, max_tokens):
+        modes.append(json_mode)
+        if json_mode:
+            response = httpx.Response(400, request=httpx.Request("POST", "http://groq.test"))
+            raise BadRequestError("json_validate_failed", response=response, body=None)
+        return Reply('Here it is: {"points": [{"text": "Sold 500 units", "page": 1}]}', 7)
+
+    monkeypatch.setattr(analysis, "chat", chat)
+    monkeypatch.setattr(analysis, "_finished", {})
+    first = analysis.ask_json("system", "content", Points)
+    assert first[0].points[0].text == "Sold 500 units"
+    assert analysis.ask_json("system", "content", Points) == first
+    assert modes == [True, False]  # the second call was answered from memory
 
 
 def test_analyse_checks_sources_and_reuses_checked_text(tmp_path, monkeypatch):

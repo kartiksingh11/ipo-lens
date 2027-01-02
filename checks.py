@@ -35,10 +35,14 @@ def numbers_in(text: str) -> set[str]:
     return {n.replace(",", "") for n in NUMBER.findall(text)}
 
 
+def without_citations(answer: str) -> str:
+    """Return the answer without page citations and list numbers."""
+    return LIST_MARKER.sub("", CITATION.sub("", BRACKET_CITATION.sub("", answer)))
+
+
 def unsupported_numbers(answer: str, source: str) -> list[str]:
     """Return figures in the answer that do not appear in the source."""
-    plain = LIST_MARKER.sub("", CITATION.sub("", BRACKET_CITATION.sub("", answer)))
-    return sorted(numbers_in(plain) - numbers_in(source))
+    return sorted(numbers_in(without_citations(answer)) - numbers_in(source))
 
 
 def unsupported_claims(answer: str, source: str) -> tuple[list[str] | None, int]:

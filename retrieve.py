@@ -74,6 +74,11 @@ def rerank(question: str, chunks: list[dict]) -> list[dict]:
     return [chunks[r["id"]] for r in ranked]
 
 
+def best_rank(chunk_id: int, rankings: list[list[int]]) -> int | None:
+    """Return the chunk's best position in some ranked lists, or None if it is in none of them."""
+    return min((r.index(chunk_id) + 1 for r in rankings if chunk_id in r), default=None)
+
+
 def search(question: str, doc: str, conn: sqlite3.Connection, k: int = TOP_K,
            queries: list[str] | None = None, use_reranker: bool = USE_RERANKER,
            sections: tuple[str, ...] = ()) -> list[dict]:
@@ -83,9 +88,19 @@ def search(question: str, doc: str, conn: sqlite3.Connection, k: int = TOP_K,
         rankings.append(dense_search(query, conn, doc, CANDIDATES, sections))
         rankings.append(keyword_search(query, conn, doc, CANDIDATES, sections))
     chunks = load_chunks(fuse(rankings)[:RERANK_POOL], conn)
+    for c in chunks:  # dense and keyword rankings alternate
+        c["ranks"] = {"meaning": best_rank(c["id"], rankings[::2]), "keywords": best_rank(c["id"], rankings[1::2])}
     if use_reranker and chunks:
         chunks = rerank(question, chunks)
     return chunks[:k]
+
+
+def compare(question: str, doc: str, conn: sqlite3.Connection, k: int = TOP_K) -> dict[str, list[dict]]:
+    """Return the top k chunks of each search method and of both combined, to show what fusion adds."""
+    dense = dense_search(question, conn, doc, CANDIDATES)
+    keyword = keyword_search(question, conn, doc, CANDIDATES)
+    lists = {"meaning": dense, "keywords": keyword, "combined": fuse([dense, keyword])}
+    return {name: load_chunks(ids[:k], conn) for name, ids in lists.items()}
 
 
 def expand(chunks: list[dict], conn: sqlite3.Connection) -> list[dict]:
@@ -93,7 +108,8 @@ def expand(chunks: list[dict], conn: sqlite3.Connection) -> list[dict]:
     before and after it; a table or image chunk brings its full content."""
     pages: dict[int, dict] = {}
     for c in chunks:
-        page = pages.setdefault(c["page"], {"doc": c["doc"], "section": c["section"], "parts": {}})
+        page = pages.setdefault(c["page"], {"doc": c["doc"], "section": c["section"],
+                                            "ranks": c.get("ranks", {}), "parts": {}})
         first, last = c["chunk_idx"], c["chunk_idx"]
         if c["type"] == "text":
             first, last = first - 1, last + 1
@@ -112,7 +128,7 @@ def expand(chunks: list[dict], conn: sqlite3.Connection) -> list[dict]:
             continue
         total += len(text)
         passages.append({"doc": page["doc"], "page": number, "section": page["section"],
-                         "types": sorted({kind for kind, _ in page["parts"]}), "text": text})
+                         "ranks": page["ranks"], "types": sorted({kind for kind, _ in page["parts"]}), "text": text})
     return passages
 
 
