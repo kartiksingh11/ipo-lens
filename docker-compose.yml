@@ -10,6 +10,9 @@ x-app: &app
     - host.docker.internal:host-gateway
   volumes:
     - ./data:/app/data
+    # the PDFs, read-only, so the UI can show cited pages
+    - ./drhps:/app/drhps:ro
+    - ./nlc_dhrp.pdf:/app/nlc_dhrp.pdf:ro
 
 services:
   api:

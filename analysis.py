@@ -16,6 +16,7 @@ from groq import BadRequestError
 from pydantic import BaseModel, ValidationError
 
 from checks import numbers_in
+from config import ANALYSIS_REPLY_TOKENS
 from db import get_db
 from llm import chat
 from rag import build_context
@@ -181,17 +182,26 @@ def gather(topic: Topic, doc: str, conn: sqlite3.Connection) -> list[dict]:
     return expand(list(chunks.values()), conn)
 
 
+_finished: dict = {}  # replies of an unfinished analysis, so that trying again does not pay for them twice
+
+
 def ask_json(system: str, content: str, schema: type[BaseModel]) -> tuple[BaseModel, int]:
-    """Ask for JSON and validate it against a schema, trying once more if it does not fit."""
+    """Ask for JSON and validate it against a schema. If JSON mode fails, the second try
+    asks for plain text and reads the JSON out of it."""
+    key = (system, content)
+    if key in _finished:
+        return _finished[key]
     messages = [{"role": "system", "content": system}, {"role": "user", "content": content}]
-    for attempt in range(2):
+    for json_mode in (True, False):
         try:
-            reply = chat(messages, json_mode=True)
-            return schema.model_validate_json(reply.text), reply.tokens
+            reply = chat(messages, json_mode=json_mode, max_tokens=ANALYSIS_REPLY_TOKENS)
+            text = reply.text[reply.text.find("{"):reply.text.rfind("}") + 1]
+            _finished[key] = schema.model_validate_json(text), reply.tokens
+            return _finished[key]
         except (ValidationError, BadRequestError) as e:
-            if attempt == 1:
+            if not json_mode:
                 raise
-            log.warning("Invalid JSON for %s, retrying: %s", schema.__name__, e)
+            log.warning("Invalid JSON for %s, retrying without JSON mode: %s", schema.__name__, e)
 
 
 def find_page(text: str, cited: int, passages: list[dict]) -> int | None:
@@ -204,12 +214,22 @@ def find_page(text: str, cited: int, passages: list[dict]) -> int | None:
     return next((page for page, found in pages.items() if figures and figures <= found), None)
 
 
+LOSS = re.compile(r"\bloss(?:es)? of\s*(?:₹|rs\.?)?\s*(\d[\d,]*(?:\.\d+)?)", re.I)
+
+
+def misread_loss(text: str, source: str) -> bool:
+    """True if the text calls a figure a loss, but the source neither prints it in brackets nor calls it one."""
+    losses = LOSS.findall(source)
+    return any(f"({figure})" not in source and figure not in losses for figure in LOSS.findall(text))
+
+
 def keep_supported(items: list, get_text, passages: list[dict]) -> list:
     """Keep the items whose text is supported by a retrieved page, correcting the page if needed."""
     kept = []
     for item in items:
         page = find_page(get_text(item), item.page, passages)
-        if page is None:
+        source = next((p["text"] for p in passages if p["page"] == page), "")
+        if page is None or misread_loss(get_text(item), source):
             log.warning("Dropped (page %s): %s", item.page, get_text(item))
         else:
             kept.append(item.model_copy(update={"page": page}))
@@ -319,6 +339,8 @@ def analyse(doc: str, conn: sqlite3.Connection, progress=None) -> Analysis:
     reply, used = ask_json(FINANCIALS_PROMPT, f"CONTEXT:\n{build_context(passages)}", Financials)
     metrics = keep_supported(reply.metrics, lambda m: " ".join(m.values.values()), passages)
     dropped += len(reply.metrics) - len(metrics)
+    for m in metrics:  # some companies call it "Operating EBITDA"
+        m.name = "EBITDA" if m.name == "Operating EBITDA" else m.name
     tokens += used
 
     report("Red flags")
@@ -347,6 +369,7 @@ def analyse(doc: str, conn: sqlite3.Connection, progress=None) -> Analysis:
     with conn:
         conn.execute("INSERT OR REPLACE INTO analyses VALUES (?, ?, ?)",
                      (doc, result.created, result.model_dump_json()))
+    _finished.clear()  # "Run again" should ask the model again
     return result
 
 

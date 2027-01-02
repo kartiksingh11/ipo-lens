@@ -10,6 +10,7 @@ load_dotenv()
 # ---------- paths ----------
 DB_PATH = Path("data/ipo_lens.db")
 UPLOAD_DIR = Path("data/uploads")
+PDF_DIRS = (UPLOAD_DIR, Path("."), Path("drhps"))  # where cited pages are looked up
 MODEL_DIR = Path("data/models")
 REPORT_DIR = Path("data/reports")
 LOG_PATH = Path("data/logs/requests.jsonl")
@@ -37,3 +38,8 @@ USE_QUERY_REWRITING = False  # optional steps, see "Results" in the README
 USE_RERANKER = False
 TOP_K = 5                  # chunks kept for the answer
 MAX_CONTEXT_CHARS = 12000  # upper limit on text sent to the answer model
+
+# ---------- IPO analysis ----------
+# The model's hidden reasoning counts as output. With Groq's default limit of 2,048 tokens it could use
+# them all and return nothing. Prompt + reply must stay under the free tier's 8,000 tokens a minute.
+ANALYSIS_REPLY_TOKENS = 3500

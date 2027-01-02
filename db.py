@@ -26,6 +26,9 @@ CREATE TABLE IF NOT EXISTS chunks (
     embedding BLOB,                 -- unit-length float32 vector
     UNIQUE (doc, page, type, chunk_idx)
 );
+-- Small indexes for two checks that run on every page load and would otherwise read the whole table.
+CREATE INDEX IF NOT EXISTS chunks_to_embed ON chunks (doc) WHERE embedding IS NULL;
+CREATE INDEX IF NOT EXISTS chunks_embedded ON chunks (id) WHERE embedding IS NOT NULL;
 CREATE TABLE IF NOT EXISTS analyses (
     doc     TEXT PRIMARY KEY,
     created TEXT NOT NULL,

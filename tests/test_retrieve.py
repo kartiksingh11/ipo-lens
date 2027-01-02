@@ -43,3 +43,8 @@ def test_expand_adds_neighbours_and_full_table(conn):
 def test_rewrite_falls_back_to_the_question(monkeypatch):
     monkeypatch.setattr(retrieve, "chat", lambda *a, **k: Reply("not json", 5))
     assert retrieve.rewrite_query("Who are the promoters?") == (["Who are the promoters?"], 0)
+
+
+def test_best_rank():
+    assert retrieve.best_rank(7, [[1, 7], [7]]) == 1
+    assert retrieve.best_rank(9, [[1, 7]]) is None
