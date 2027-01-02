@@ -399,7 +399,7 @@ Ground truth was taken directly from the PDF text (SQL lookups on the `pages` ta
 
 **Still failing:** nlc-06 (registrar). Page 14 is retrieved and contains "KFin Technologies Limited", but the model says "Not found". It is a generation error, not a search error.
 
-**Not checked:** the Docker image was not built, because Docker Desktop was not running. `docker compose config` is valid.
+**Docker:** the image was rebuilt and both containers started. From inside the API container, `/health`, `/documents`, the 404 for an unknown document and one NLC search (through Ollama on the host) all worked. No Groq question was asked from a container.
 
 **Interview version:**
 > "I score search and answers separately. Search costs nothing to test because embeddings run locally, so I only spend API calls on the answer step. On one DRHP, search found the right page every time and 15 of 16 answers were correct. The run also showed my citation check missing a second citation format the model sometimes uses, so I fixed the parser and added a test."
