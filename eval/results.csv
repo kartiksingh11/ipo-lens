@@ -227,3 +227,45 @@ In addition, the Company expects to benefit from the listing of its Equity Share
 2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-15,maharashtra_oil_drhp.pdf,image,What was the per capita GNDI of India in FY25?,True,1,True,True,0,,205;201;256;124,205,19.6,"Per Capita GNDI in FY25 was Rs 230,474 (₹230,474). ( page 205 )",,not run,2832
 2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-16,maharashtra_oil_drhp.pdf,image,What was the size of the organic TVP market in FY24?,True,1,True,True,0,,234;214;232,234,12.5,"The organic TVP market size in FY24 was **Rs 6,290 million** (≈ Rs 6.29 billion). (page 234)",6.29,not run,1996
 2026-12-30 23:19,v2-tables-images,groq/openai/gpt-oss-20b,5,mo-17,maharashtra_oil_drhp.pdf,image,What was India's real GDP in FY24?,True,3,True,True,0,,199;127;198;518,198,19.3,India’s real GDP in FY24 was Rs 280.01 trillion (page 198).,,not run,2662
+2027-01-02 13:24,nlc-only-verify,groq/openai/gpt-oss-20b,5,nlc-01,nlc_dhrp.pdf,text,What are the objects of the offer?,True,2,True,True,0,,117;110;12,110,3.6,"**Objects of the Offer**
+
+1. Repayment/pre‑payment, in full or in part, of certain outstanding borrowings availed by the Company.  
+2. General corporate purposes.  
+
+(These are the two main uses of the Net Proceeds from the Fresh Issue.) (page 110)",,,3376
+2027-01-02 13:24,nlc-only-verify,groq/openai/gpt-oss-20b,5,nlc-02,nlc_dhrp.pdf,number,What is the size of the fresh issue?,True,1,True,True,0,,12;465;11;496,12,1.7,"The fresh issue is up to ₹ 33,000.00 million. (page 12)",,,3444
+2027-01-02 13:24,nlc-only-verify,groq/openai/gpt-oss-20b,5,nlc-03,nlc_dhrp.pdf,text,Who are the promoters of the company?,True,1,True,True,0,,261;449;6;237,6;261,1.7,"The promoters of the company are:
+
+- The President of India, acting through the Ministry of Coal, Government of India  
+- NLC India Limited (NLCIL)  
+
+(§ Promoters – page 6; § Promoter of NLCIL – page 261)",,,4301
+2027-01-02 13:24,nlc-only-verify,groq/openai/gpt-oss-20b,5,nlc-04,nlc_dhrp.pdf,number,What is the face value of each equity share?,True,1,True,True,0,,97;108;12,97,17.6,The face value of each equity share is ₹ 10. (page 97),,,4456
+2027-01-02 13:24,nlc-only-verify,groq/openai/gpt-oss-20b,5,nlc-05,nlc_dhrp.pdf,text,Who are the book running lead managers to the offer?,True,1,True,True,0,,9;130;93;462;305,9,19.7,"Book‑running lead managers (BRLMs) for the offer are:
+
+- SBI Capital Markets Limited  
+- HDFC Bank Limited  
+- IDBI Capital Markets & Securities Limited  
+- IIFL Capital Services Limited (§ Book‑Running Lead Managers) (page 9).",,,3527
+2027-01-02 13:24,nlc-only-verify,groq/openai/gpt-oss-20b,5,nlc-06,nlc_dhrp.pdf,text,Who is the registrar to the offer?,True,2,False,False,0,KFin Technologies,462;14;480;495,,20.2,Not found in the document.,,,2970
+2027-01-02 13:24,nlc-only-verify,groq/openai/gpt-oss-20b,5,nlc-07,nlc_dhrp.pdf,number,How many equity shares are offered in the offer for sale and by whom?,True,1,True,True,0,,12;449;472,12,22.0,"- **Number of shares offered in the Offer for Sale:** 100,000,000 Equity Shares of face value ₹10 each (page 12).  
+- **Who is offering them:** The Promoter Selling Shareholder, NLC India Limited (page 12).",,,3891
+2027-01-02 13:24,nlc-only-verify,groq/openai/gpt-oss-20b,5,nlc-08,nlc_dhrp.pdf,number,What was the revenue from operations in the latest financial year?,True,1,True,True,0,,387;386;409,409,12.7,"Revenue from operations in the latest financial year (Fiscal 2026) was ₹1,726.41 million. (page 409)",,,2643
+2027-01-02 13:24,nlc-only-verify,groq/openai/gpt-oss-20b,5,nlc-09,nlc_dhrp.pdf,number,How much of the net proceeds will be used to repay borrowings?,True,1,True,True,0,,110;38;54;112,110,17.6,"₹ 24,750.00 million of the Net Proceeds will be used to repay borrowings. (page 110)",,,3550
+2027-01-02 13:24,nlc-only-verify,groq/openai/gpt-oss-20b,5,nlc-10,nlc_dhrp.pdf,not_found,What is the grey market premium of this IPO?,,,True,,0,,461;472;458;11;12,,19.9,Not found in the document.,,,2819
+2027-01-02 13:24,nlc-only-verify,groq/openai/gpt-oss-20b,5,nlc-11,nlc_dhrp.pdf,table,What were the proforma finance costs in Fiscal 2024?,True,1,True,True,0,,419;410;386,386,17.5,"Pro‑forma finance costs for Fiscal 2024 were ₹1,860.42 million. (page 386)",,,3716
+2027-01-02 13:24,nlc-only-verify,groq/openai/gpt-oss-20b,5,nlc-12,nlc_dhrp.pdf,table,What was the proforma Net Debt/EBITDA ratio in Fiscal 2025?,True,4,True,True,0,,204;193;21;42;7,42,26.8,"Proforma Net Debt/EBITDA ratio for Fiscal 2025 (year ended March 31, 2025) was **1.99** (page 42).",,,4411
+2027-01-02 13:24,nlc-only-verify,groq/openai/gpt-oss-20b,5,nlc-13,nlc_dhrp.pdf,table,What was the proforma depreciation and amortisation expense in Fiscal 2025?,True,2,True,True,0,,409;418;386;408,418,18.7,"Proforma depreciation and amortisation expense in Fiscal 2025 was ₹2,453.37 million. (page 418)",,,3421
+2027-01-02 13:24,nlc-only-verify,groq/openai/gpt-oss-20b,5,nlc-14,nlc_dhrp.pdf,image,What is the weighted average tariff for FDRE round-the-clock (RTC) tenders?,True,1,True,True,0,,177;174;161;380,177,21.9,INR 4.21 per unit (page 177),,,4265
+2027-01-02 13:24,nlc-only-verify,groq/openai/gpt-oss-20b,5,nlc-15,nlc_dhrp.pdf,image,What factors restrain power demand in India?,True,1,True,True,0,,149;152;148,149,12.7,"**Factors that restrain power demand in India**
+
+- Energy efficiency  
+- Transmission & distribution loss reduction  
+- Off‑grid renewable generation  
+- Reduced electricity intensity  
+
+(These are listed as “Restraints” in the diagram on page 149.)",,,3217
+2027-01-02 13:24,nlc-only-verify,groq/openai/gpt-oss-20b,5,nlc-16,nlc_dhrp.pdf,image,Which project types come under complex (RE + storage) renewable tenders?,True,2,True,False,0,,176;174;160;161,,15.3,"The “Complex (RE + storage)” category comprises the following project types:  
+- Firm & dispatchable RE (FDRE)  
+- Round‑the‑Clock (RTC)  
+- Peak‑power supply (PPS) 【174】",,,4440

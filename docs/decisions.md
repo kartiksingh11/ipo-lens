@@ -374,3 +374,32 @@ Ground truth was taken directly from the PDF text (SQL lookups on the `pages` ta
 **Left out on purpose:** an overall score such as 7.2/10, because its weights would be arbitrary, and a cheap/expensive rating, because the offer price is not set in a DRHP.
 
 **Not done yet:** the corrected version has only been tested with stubbed model replies, because the daily token limit was used up. It still needs a real run and a check against the PDF on all three DRHPs.
+
+---
+
+## Verification: resume claims checked on one DRHP (NLC, 2 Jan 2027)
+
+**What we did:** checked each resume claim against the code, then ran the 16 NLC questions once (`nlc-only-verify`). Only NLC was run, to save Groq calls. Search was scored first with `--retrieval-only`, which uses local Ollama and no Groq calls.
+
+| Measure (NLC only) | Result |
+|---|---|
+| Right page retrieved | 15/15 |
+| Answers correct | 15/16 (text 3/4, number 5/5, table 3/3, chart 3/3, not found 1/1) |
+| Cited a right page | 13/15 logged, 14/15 after the fix below |
+| Cited a page that was not retrieved | 0 |
+| Groq tokens | 58,447 (average 3,653 per question) |
+
+**Accuracy did not change:** NLC was also 15/16 in the `v2-tables-images` run. The 98% and 93% figures come from that 46-question run over all three DRHPs and were not re-measured here.
+
+**Bug found:** on nlc-16 the model cited `【174】` instead of `(page 174)`. The page was right, but `cited_pages()` only read the word "page", so the citation was not checked or shown in the UI.
+
+- **Fix:** `checks.py` now reads both formats, with a unit test. The saved answer was re-scored without calling Groq.
+- **Why in code:** the prompt already asks for `(page X)` and the model still drifted. Parsing is free and repeatable.
+- **Alternative:** a stricter prompt, which costs a new eval run and gives no guarantee.
+
+**Still failing:** nlc-06 (registrar). Page 14 is retrieved and contains "KFin Technologies Limited", but the model says "Not found". It is a generation error, not a search error.
+
+**Not checked:** the Docker image was not built, because Docker Desktop was not running. `docker compose config` is valid.
+
+**Interview version:**
+> "I score search and answers separately. Search costs nothing to test because embeddings run locally, so I only spend API calls on the answer step. On one DRHP, search found the right page every time and 15 of 16 answers were correct. The run also showed my citation check missing a second citation format the model sometimes uses, so I fixed the parser and added a test."
